@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Layers, Mail, X } from "lucide-react";
 import { GitHubIcon, LeetCodeIcon } from "./components/BrandIcons";
 import { CornerBrackets } from "./components/CornerBrackets";
-import { HeroSculpture } from "./components/HeroSculpture";
+import { HeroPanel } from "./components/HeroPanel";
 import { ProjectLogoShowcase } from "./components/ProjectLogo";
 import { ProjectModal } from "./components/ProjectModal";
 import { ScrollMinimap } from "./components/ScrollMinimap";
@@ -228,7 +228,11 @@ export default function App() {
               </div>
             </div>
 
-            <HeroSculpture />
+            <HeroPanel
+              email={PROFILE.email}
+              copiedEmail={copiedEmail}
+              onCopyEmail={() => void copyEmail()}
+            />
           </div>
         </section>
 
