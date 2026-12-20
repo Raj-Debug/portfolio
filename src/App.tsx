@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Layers, Mail, X } from "lucide-react";
 import { GitHubIcon, LeetCodeIcon } from "./components/BrandIcons";
 import { CornerBrackets } from "./components/CornerBrackets";
-import { HeroPanel } from "./components/HeroPanel";
 import { ProjectLogoShowcase } from "./components/ProjectLogo";
 import { ProjectModal } from "./components/ProjectModal";
 import { ScrollMinimap } from "./components/ScrollMinimap";
@@ -163,76 +162,68 @@ export default function App() {
         {/* 1. Hero */}
         <section
           aria-labelledby="hero-name"
-          className="hero-arrive hero-grid-surface px-5 pt-11 pb-10 sm:px-7 sm:pt-14 sm:pb-11"
+          className="hero-arrive px-5 pt-11 pb-10 sm:px-7 sm:pt-14 sm:pb-11"
         >
-          <div className="flex items-center justify-between gap-6">
-            <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-5">
-              <div className="card-specular h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#2C2C2C] bg-[#111111] sm:h-24 sm:w-24">
-                <img
-                  src="/avatar.jpg"
-                  alt="Raj Karan Singh"
-                  width={96}
-                  height={96}
-                  fetchPriority="high"
-                  className="h-full w-full scale-[1.08] object-cover object-top"
-                />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <h1
-                  id="hero-name"
-                  className="text-xl font-bold tracking-tight text-white sm:text-2xl"
-                >
-                  {PROFILE.name}
-                </h1>
-
-                <p className="mt-1 text-sm text-[#A3A3A3] sm:text-base">
-                  {PROFILE.bio}
-                </p>
-
-                <div className="mt-3.5 flex flex-wrap items-center gap-2">
-                  <a
-                    href="https://github.com/Raj-Debug"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="GitHub profile (Raj-Debug)"
-                    className="btn-tactile card-specular inline-flex items-center gap-1.5 rounded-lg border border-[#262626] bg-[#111111] px-2.5 py-1 text-xs text-[#D4D4D4] hover:border-white/55 hover:bg-[#161616] hover:text-white"
-                  >
-                    <GitHubIcon className="h-3.5 w-3.5" />
-                    <span>GitHub</span>
-                  </a>
-
-                  <a
-                    href="https://leetcode.com/u/caughtandbowled/"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="LeetCode profile (caughtandbowled)"
-                    className="btn-tactile card-specular inline-flex items-center gap-1.5 rounded-lg border border-[#262626] bg-[#111111] px-2.5 py-1 text-xs text-[#D4D4D4] hover:border-white/55 hover:bg-[#161616] hover:text-white"
-                  >
-                    <LeetCodeIcon className="h-3.5 w-3.5" />
-                    <span>caughtandbowled</span>
-                  </a>
-
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Email ${PROFILE.name} (${PROFILE.email})`}
-                    title={PROFILE.email}
-                    className="btn-tactile card-specular inline-flex items-center gap-1.5 rounded-lg border border-[#262626] bg-[#111111] px-2.5 py-1 text-xs text-[#D4D4D4] hover:border-white/55 hover:bg-[#161616] hover:text-white"
-                  >
-                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Mail</span>
-                  </a>
-                </div>
-              </div>
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div className="card-specular h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#2C2C2C] bg-[#111111] sm:h-24 sm:w-24">
+              <img
+                src="/avatar.jpg"
+                alt="Raj Karan Singh"
+                width={96}
+                height={96}
+                fetchPriority="high"
+                className="h-full w-full scale-[1.08] object-cover object-top"
+              />
             </div>
 
-            <HeroPanel
-              email={PROFILE.email}
-              copiedEmail={copiedEmail}
-              onCopyEmail={() => void copyEmail()}
-            />
+            <div className="min-w-0 flex-1">
+              <h1
+                id="hero-name"
+                className="text-xl font-bold tracking-tight text-white sm:text-2xl"
+              >
+                {PROFILE.name}
+              </h1>
+
+              <p className="mt-1 text-sm text-[#A3A3A3] sm:text-base">
+                {PROFILE.bio}
+              </p>
+
+              <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                <a
+                  href="https://github.com/Raj-Debug"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub profile (Raj-Debug)"
+                  className="btn-tactile card-specular inline-flex items-center gap-1.5 rounded-lg border border-[#262626] bg-[#111111] px-2.5 py-1 text-xs text-[#D4D4D4] hover:border-white/55 hover:bg-[#161616] hover:text-white"
+                >
+                  <GitHubIcon className="h-3.5 w-3.5" />
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href="https://leetcode.com/u/caughtandbowled/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LeetCode profile (caughtandbowled)"
+                  className="btn-tactile card-specular inline-flex items-center gap-1.5 rounded-lg border border-[#262626] bg-[#111111] px-2.5 py-1 text-xs text-[#D4D4D4] hover:border-white/55 hover:bg-[#161616] hover:text-white"
+                >
+                  <LeetCodeIcon className="h-3.5 w-3.5" />
+                  <span>caughtandbowled</span>
+                </a>
+
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Email ${PROFILE.name} (${PROFILE.email})`}
+                  title={PROFILE.email}
+                  className="btn-tactile card-specular inline-flex items-center gap-1.5 rounded-lg border border-[#262626] bg-[#111111] px-2.5 py-1 text-xs text-[#D4D4D4] hover:border-white/55 hover:bg-[#161616] hover:text-white"
+                >
+                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Mail</span>
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
