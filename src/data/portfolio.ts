@@ -248,90 +248,25 @@ export const STACK_CATEGORIES: StackCategory[] = [
   },
 ];
 
-export interface TechFact {
-  tag: string;
-  fact: string;
-}
-
-export const TECH_FACTS: TechFact[] = [
-  {
-    tag: "Bell Labs · 1992",
-    fact: "UTF-8 was sketched on a New Jersey diner placemat by Ken Thompson and Rob Pike over dinner, and Plan 9 was running on it by the end of the week.",
-  },
-  {
-    tag: "RFC 2324 · 1998",
-    fact: "HTTP status 418 (\"I'm a teapot\") started as an April Fools' coffee-pot protocol joke, yet remained reserved in modern HTTP tooling rather than ever being reassigned.",
-  },
-  {
-    tag: "Harvard Mark II · 1947",
-    fact: "The first recorded computer bug had real wings—operators pulled a moth out of Relay #70 inside the Mark II and taped it into the logbook.",
-  },
-  {
-    tag: "RFC 990 · 1986",
-    fact: "127.0.0.1 is just the conventional loopback address; RFC 990 reserved the entire 127.0.0.0/8 Class A block so packets never leave your host kernel.",
-  },
-  {
-    tag: "Unix · 1970–2038",
-    fact: "Signed 32-bit Unix timestamps counting seconds from 1970 overflow at 2,147,483,647 on January 19, 2038 at 03:14:07 UTC unless stored in 64-bit integers.",
-  },
-  {
-    tag: "Apollo 11 · 1969",
-    fact: "The Apollo Guidance Computer stored its 72 KB read-only software in core rope memory, hand-woven by threading copper wires through or around ferrite cores.",
-  },
-  {
-    tag: "C · 1972",
-    fact: "Because C lowers arr[i] to pointer addition *(arr + i), commutativity lets i[arr] compile as a completely valid lookup for the same address.",
-  },
-  {
-    tag: "Git · 2005",
-    fact: "Linus Torvalds wrote Git's initial self-hosting core in ten days in April 2005 right after Linux kernel maintainers lost free access to BitKeeper.",
-  },
-  {
-    tag: "IEEE 754 · 1985",
-    fact: "IEEE 754 treats Not-a-Number as unordered, so comparing NaN to any floating-point value—including itself—always evaluates to false.",
-  },
-  {
-    tag: "IBM · 1974",
-    fact: "SQL was originally named SEQUEL (Structured English Query Language) by Donald Chamberlin and Raymond Boyce before a trademark conflict shortened it.",
-  },
-  {
-    tag: "Redis · 2009",
-    fact: "Redis processes commands through one main thread over in-memory structures using epoll or kqueue multiplexing, avoiding lock contention across cores.",
-  },
-  {
-    tag: "ASCII · 1963",
-    fact: "Uppercase and lowercase English letters in ASCII sit 32 code points apart (0x20), letting early terminals toggle letter case by flipping a single bit.",
-  },
-  {
-    tag: "Perceptron · 1957",
-    fact: "Frank Rosenblatt's Mark I Perceptron updated learned neural weights physically by using DC electric motors to rotate hardware potentiometers.",
-  },
-  {
-    tag: "PNG · 1995",
-    fact: "PNG originally stood for \"PNG's Not GIF\", created within weeks in 1995 after Unisys enforced patent licensing on GIF's LZW compression.",
-  },
-  {
-    tag: "POSIX · Filesystems",
-    fact: "Deleting a file on Unix only unlinks its directory entry; an open process keeps reading and writing the underlying inode until its last file descriptor closes.",
-  },
-  {
-    tag: "B-Trees · 1970",
-    fact: "Rudolf Bayer and Edward McCreight designed database B-trees with wide branching factors so each disk page fetch narrows down thousands of keys at once.",
-  },
-  {
-    tag: "Ethernet · 1973",
-    fact: "On early shared coaxial Ethernet, two stations colliding on the wire aborted immediately and waited a randomized binary-exponential backoff window before retrying.",
-  },
-  {
-    tag: "QR Codes · 1994",
-    fact: "Masahiro Hara invented QR codes at Denso Wave after noticing grid patterns during lunch-break games of Go, adding Reed-Solomon recovery for smudged auto parts.",
-  },
-  {
-    tag: "Teletypes · Ctrl-C",
-    fact: "CTRL+C predates modern shells: early teletype hardware mapped it directly to ASCII 0x03 (End of Text) to halt transmission immediately.",
-  },
-  {
-    tag: "DNS & BGP · Internet",
-    fact: "No central router holds the entire internet map—independent networks exchange reachability paths continuously over BGP so packets route across providers dynamically.",
-  },
+export const TECH_FACTS: string[] = [
+  "UTF-8 was sketched on a New Jersey diner placemat by Ken Thompson and Rob Pike over dinner, and Plan 9 was running on it by the end of the week.",
+  "HTTP status 418 (\"I'm a teapot\") started as an April Fools' coffee-pot protocol joke, yet remained reserved in modern HTTP tooling rather than ever being reassigned.",
+  "The first recorded computer bug had real wings—operators pulled a moth out of Relay #70 inside the Mark II and taped it into the logbook.",
+  "127.0.0.1 is just the conventional loopback address; RFC 990 reserved the entire 127.0.0.0/8 Class A block so packets never leave your host kernel.",
+  "Signed 32-bit Unix timestamps counting seconds from 1970 overflow at 2,147,483,647 on January 19, 2038 at 03:14:07 UTC unless stored in 64-bit integers.",
+  "The Apollo Guidance Computer stored its 72 KB read-only software in core rope memory, hand-woven by threading copper wires through or around ferrite cores.",
+  "Because C lowers arr[i] to pointer addition *(arr + i), commutativity lets i[arr] compile as a completely valid lookup for the same address.",
+  "Linus Torvalds wrote Git's initial self-hosting core in ten days in April 2005 right after Linux kernel maintainers lost free access to BitKeeper.",
+  "IEEE 754 treats Not-a-Number as unordered, so comparing NaN to any floating-point value—including itself—always evaluates to false.",
+  "SQL was originally named SEQUEL (Structured English Query Language) by Donald Chamberlin and Raymond Boyce before a trademark conflict shortened it.",
+  "Redis processes commands through one main thread over in-memory structures using epoll or kqueue multiplexing, avoiding lock contention across cores.",
+  "Uppercase and lowercase English letters in ASCII sit 32 code points apart (0x20), letting early terminals toggle letter case by flipping a single bit.",
+  "Frank Rosenblatt's Mark I Perceptron updated learned neural weights physically by using DC electric motors to rotate hardware potentiometers.",
+  "PNG originally stood for \"PNG's Not GIF\", created within weeks in 1995 after Unisys enforced patent licensing on GIF's LZW compression.",
+  "Deleting a file on Unix only unlinks its directory entry; an open process keeps reading and writing the underlying inode until its last file descriptor closes.",
+  "Rudolf Bayer and Edward McCreight designed database B-trees with wide branching factors so each disk page fetch narrows down thousands of keys at once.",
+  "On early shared coaxial Ethernet, two stations colliding on the wire aborted immediately and waited a randomized binary-exponential backoff window before retrying.",
+  "Masahiro Hara invented QR codes at Denso Wave after noticing grid patterns during lunch-break games of Go, adding Reed-Solomon recovery for smudged auto parts.",
+  "CTRL+C predates modern shells: early teletype hardware mapped it directly to ASCII 0x03 (End of Text) to halt transmission immediately.",
+  "No central router holds the entire internet map—independent networks exchange reachability paths continuously over BGP so packets route across providers dynamically.",
 ];

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Layers, Mail, X } from "lucide-react";
+import { BackdropCanvas } from "./components/BackdropCanvas";
 import { GitHubIcon, LeetCodeIcon } from "./components/BrandIcons";
 import { CornerBrackets, RailCrosshairs } from "./components/CornerBrackets";
 import { ProjectLogoShowcase } from "./components/ProjectLogo";
@@ -132,7 +133,9 @@ export default function App() {
   }, [copyEmail, scrollToTop, selectedProject]);
 
   return (
-    <div id="top" className="outer-dot-canvas relative min-h-screen text-[#F5F5F5]">
+    <div id="top" className="relative min-h-screen bg-[#0A0A0A] text-[#F5F5F5]">
+      <BackdropCanvas />
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#141414] focus:px-3 focus:py-1.5 focus:text-xs focus:text-white"
@@ -157,14 +160,45 @@ export default function App() {
       {/* Centered Monochrome Architectural Rail */}
       <main
         id="main-content"
-        className="hero-rail-sheen mx-auto min-h-screen max-w-[780px] bg-[#0A0A0A] sm:border-x sm:border-[#1E1E1E]"
+        className="hero-rail-sheen relative z-10 mx-auto min-h-screen max-w-[780px] bg-[#0A0A0A] sm:border-x sm:border-[#1E1E1E]"
       >
         {/* 1. Hero */}
         <section
           aria-labelledby="hero-name"
-          className="hero-arrive px-5 pt-11 pb-10 sm:px-7 sm:pt-14 sm:pb-11"
+          className="hero-arrive relative overflow-hidden px-5 pt-11 pb-10 sm:px-7 sm:pt-14 sm:pb-11"
         >
-          <div className="flex items-center gap-4 sm:gap-5">
+          {/* Architectural background contour behind Hero */}
+          <svg
+            viewBox="0 0 780 220"
+            preserveAspectRatio="xMidYMid slice"
+            aria-hidden="true"
+            className="hero-backdrop-fade pointer-events-none absolute inset-0 h-full w-full"
+            fill="none"
+          >
+            <circle cx="620" cy="110" r="95" stroke="rgba(255,255,255,0.065)" strokeWidth="1" />
+            <circle
+              cx="620"
+              cy="110"
+              r="148"
+              stroke="rgba(255,255,255,0.05)"
+              strokeWidth="1"
+              strokeDasharray="3 6"
+            />
+            <circle cx="620" cy="110" r="205" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+            <circle
+              cx="620"
+              cy="110"
+              r="268"
+              stroke="rgba(255,255,255,0.03)"
+              strokeWidth="1"
+              strokeDasharray="2 8"
+            />
+            <line x1="360" y1="110" x2="780" y2="110" stroke="rgba(255,255,255,0.045)" strokeWidth="1" />
+            <line x1="620" y1="0" x2="620" y2="220" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+            <circle cx="620" cy="110" r="2" fill="rgba(255,255,255,0.22)" />
+          </svg>
+
+          <div className="relative z-10 flex items-center gap-4 sm:gap-5">
             <div className="card-specular h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#2C2C2C] bg-[#111111] ring-1 ring-white/[0.06] ring-offset-[3px] ring-offset-[#0A0A0A] sm:h-24 sm:w-24">
               <img
                 src="/avatar.jpg"
@@ -268,9 +302,9 @@ export default function App() {
                   key={project.id}
                   className={`card-specular group rounded-2xl border p-3.5 transition-[border-color,background-color,opacity] duration-200 sm:p-4 ${
                     selectedTech && matchesFilter
-                      ? "border-white/55 bg-[#141414]"
+                      ? "border-white/55 bg-gradient-to-br from-[#161616] via-[#131313] to-[#0F0F0F]"
                       : matchesFilter
-                        ? "border-[#242424] bg-[#111111] hover:border-[#424242] hover:bg-[#141414]"
+                        ? "border-[#242424] bg-gradient-to-br from-[#141414] via-[#111111] to-[#0D0D0D] hover:border-[#424242] hover:from-[#161616] hover:via-[#131313]"
                         : "border-[#1D1D1D] bg-[#0D0D0D] opacity-45"
                   }`}
                 >
@@ -395,7 +429,7 @@ export default function App() {
             </span>
           </div>
 
-          <div className="card-specular divide-y divide-[#222222] rounded-2xl border border-[#242424] bg-[#111111]">
+          <div className="card-specular divide-y divide-[#222222] rounded-2xl border border-[#242424] bg-gradient-to-b from-[#141414] to-[#101010]">
             {STACK_CATEGORIES.map((category) => (
               <div
                 key={category.id}
@@ -452,18 +486,31 @@ export default function App() {
           className="relative border-t border-[#1E1E1E] px-5 pt-9 pb-10 sm:px-7 sm:pt-10 sm:pb-11"
         >
           <RailCrosshairs />
-          <div className="card-specular rounded-2xl border border-[#242424] bg-[#111111] p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-serif-editorial italic text-lg leading-none text-[#8E8E8E]">
-                here&apos;s a fun tech fact
-              </span>
-              <span className="font-mono-tech tabular-nums inline-block rounded-md border border-[#262626] bg-[#161616] px-2.5 py-0.5 text-[11px] text-[#A3A3A3]">
-                {funFact.tag}
-              </span>
-            </div>
+          <div className="card-specular fact-card-surface relative overflow-hidden rounded-2xl border border-[#242424] p-5 sm:p-6">
+            {/* Quiet geometric backdrop curve inside bottom-right corner */}
+            <svg
+              viewBox="0 0 180 120"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 bottom-0 h-28 w-44 opacity-60"
+              fill="none"
+            >
+              <circle cx="164" cy="112" r="54" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
+              <circle
+                cx="164"
+                cy="112"
+                r="86"
+                stroke="rgba(255,255,255,0.035)"
+                strokeWidth="1"
+                strokeDasharray="3 5"
+              />
+            </svg>
 
-            <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[#E5E5E5] sm:text-[15px]">
-              {funFact.fact}
+            <span className="font-serif-editorial relative z-10 italic text-lg leading-none text-[#8E8E8E]">
+              here&apos;s a fun tech fact
+            </span>
+
+            <p className="relative z-10 mt-3 max-w-[68ch] text-sm leading-relaxed text-[#E5E5E5] sm:text-[15px]">
+              {funFact}
             </p>
           </div>
         </section>

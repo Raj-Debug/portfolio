@@ -73,21 +73,61 @@ p {
   font-family: "Instrument Serif", Georgia, Cambria, serif;
 }
 
-/* Faint spatial dot field outside centered architectural rail on desktop */
+/* Ambient monochrome depth layer behind architectural canvas */
+.backdrop-ambient-glow {
+  background:
+    radial-gradient(ellipse 68% 42% at 50% -6%, rgba(255, 255, 255, 0.055), transparent 70%),
+    radial-gradient(circle at 12% 28%, rgba(255, 255, 255, 0.028), transparent 46%),
+    radial-gradient(circle at 88% 72%, rgba(255, 255, 255, 0.028), transparent 48%);
+}
+
+/* Faint spatial dot field */
 .outer-dot-canvas {
-  background-color: var(--bg-canvas);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+/* Soft edge fade on architectural backdrop lines */
+.backdrop-vignette-mask {
+  -webkit-mask-image: radial-gradient(ellipse 92% 84% at 50% 42%, black 32%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 84% at 50% 42%, black 32%, transparent 100%);
+}
+
+/* Cursor-illuminated architectural linework highlight */
+.backdrop-cursor-mask {
+  -webkit-mask-image: radial-gradient(
+    360px circle at var(--cursor-x, 50%) var(--cursor-y, 20%),
+    black 0%,
+    transparent 74%
+  );
+  mask-image: radial-gradient(
+    360px circle at var(--cursor-x, 50%) var(--cursor-y, 20%),
+    black 0%,
+    transparent 74%
+  );
+}
+
+/* Soft fade on Hero architectural linework backdrop */
+.hero-backdrop-fade {
+  -webkit-mask-image: radial-gradient(ellipse 75% 95% at 72% 48%, black 12%, transparent 82%);
+  mask-image: radial-gradient(ellipse 75% 95% at 72% 48%, black 12%, transparent 82%);
 }
 
 /* Subtle top architectural rail sheen */
 .hero-rail-sheen {
   background-image: radial-gradient(
     ellipse 85% 32% at 50% 0%,
-    rgba(255, 255, 255, 0.032),
+    rgba(255, 255, 255, 0.04),
     transparent 70%
   );
   background-repeat: no-repeat;
+}
+
+/* Subtle satin background highlight on fun fact container */
+.fact-card-surface {
+  background:
+    radial-gradient(circle at 92% 90%, rgba(255, 255, 255, 0.045), transparent 52%),
+    linear-gradient(180deg, #131313 0%, #0f0f0f 100%);
 }
 
 section[id] {
@@ -101,13 +141,13 @@ section[id] {
   }
 }
 
-/* Subtle dark blueprint grid behind project logo badges */
+/* Subtle coordinate matrix behind project blueprint plates */
 .blueprint-grid {
   background-color: #0d0d0d;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 20px 20px;
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.035), transparent 68%),
+    radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 100% 100%, 18px 18px;
 }
 
 /* Pointer-tracked monochrome radial sheen inside blueprint plates */
