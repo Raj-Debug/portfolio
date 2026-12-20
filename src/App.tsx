@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Layers, Mail, X } from "lucide-react";
 import { BackdropCanvas } from "./components/BackdropCanvas";
 import { GitHubIcon, LeetCodeIcon } from "./components/BrandIcons";
-import { CornerBrackets, RailCrosshairs } from "./components/CornerBrackets";
+import { RailCrosshairs } from "./components/CornerBrackets";
+import { PixelBand, PixelCornerCluster } from "./components/PixelAccent";
 import { ProjectLogoShowcase } from "./components/ProjectLogo";
 import { ProjectModal } from "./components/ProjectModal";
 import { ScrollMinimap } from "./components/ScrollMinimap";
@@ -165,38 +166,9 @@ export default function App() {
         {/* 1. Hero */}
         <section
           aria-labelledby="hero-name"
-          className="hero-arrive relative overflow-hidden px-5 pt-11 pb-10 sm:px-7 sm:pt-14 sm:pb-11"
+          className="hero-arrive relative overflow-hidden px-5 pt-13 pb-10 sm:px-7 sm:pt-16 sm:pb-11"
         >
-          {/* Architectural background contour behind Hero */}
-          <svg
-            viewBox="0 0 780 220"
-            preserveAspectRatio="xMidYMid slice"
-            aria-hidden="true"
-            className="hero-backdrop-fade pointer-events-none absolute inset-0 h-full w-full"
-            fill="none"
-          >
-            <circle cx="620" cy="110" r="95" stroke="rgba(255,255,255,0.065)" strokeWidth="1" />
-            <circle
-              cx="620"
-              cy="110"
-              r="148"
-              stroke="rgba(255,255,255,0.05)"
-              strokeWidth="1"
-              strokeDasharray="3 6"
-            />
-            <circle cx="620" cy="110" r="205" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-            <circle
-              cx="620"
-              cy="110"
-              r="268"
-              stroke="rgba(255,255,255,0.03)"
-              strokeWidth="1"
-              strokeDasharray="2 8"
-            />
-            <line x1="360" y1="110" x2="780" y2="110" stroke="rgba(255,255,255,0.045)" strokeWidth="1" />
-            <line x1="620" y1="0" x2="620" y2="220" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-            <circle cx="620" cy="110" r="2" fill="rgba(255,255,255,0.22)" />
-          </svg>
+          <PixelBand edge="top" />
 
           <div className="relative z-10 flex items-center gap-4 sm:gap-5">
             <div className="card-specular h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#2C2C2C] bg-[#111111] ring-1 ring-white/[0.06] ring-offset-[3px] ring-offset-[#0A0A0A] sm:h-24 sm:w-24">
@@ -312,19 +284,9 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => openProject(project)}
-                      onPointerMove={(e) => {
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-                        e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
-                      }}
                       aria-label={`Inspect ${project.name} architecture`}
-                      className="btn-tactile blueprint-grid relative md:col-span-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#242424] p-4 text-left group-hover:border-white/40"
+                      className="btn-tactile relative md:col-span-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#242424] bg-[#0D0D0D] p-4 text-left group-hover:border-[#404040]"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="blueprint-spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                      />
-                      <CornerBrackets compact />
                       <ProjectLogoShowcase projectId={project.id} />
                     </button>
 
@@ -487,23 +449,7 @@ export default function App() {
         >
           <RailCrosshairs />
           <div className="card-specular fact-card-surface relative overflow-hidden rounded-2xl border border-[#242424] p-5 sm:p-6">
-            {/* Quiet geometric backdrop curve inside bottom-right corner */}
-            <svg
-              viewBox="0 0 180 120"
-              aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 h-28 w-44 opacity-60"
-              fill="none"
-            >
-              <circle cx="164" cy="112" r="54" stroke="rgba(255,255,255,0.05)" strokeWidth="1" />
-              <circle
-                cx="164"
-                cy="112"
-                r="86"
-                stroke="rgba(255,255,255,0.035)"
-                strokeWidth="1"
-                strokeDasharray="3 5"
-              />
-            </svg>
+            <PixelCornerCluster />
 
             <span className="font-serif-editorial relative z-10 italic text-lg leading-none text-[#8E8E8E]">
               here&apos;s a fun tech fact
@@ -516,37 +462,42 @@ export default function App() {
         </section>
 
         {/* Minimal B&W Utility Endcap */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#1E1E1E] px-5 py-5 sm:px-7">
+        <footer className="relative border-t border-[#1E1E1E] px-5 pt-5 pb-9 sm:px-7 sm:pt-5 sm:pb-10">
           <RailCrosshairs />
-          <button
-            type="button"
-            aria-live="polite"
-            onClick={() => void copyEmail()}
-            className="btn-tactile font-mono-tech inline-flex items-center gap-2 rounded-lg border border-transparent px-1.5 py-1 text-xs text-[#9A9A9A] hover:border-[#242424] hover:bg-[#111111] hover:text-white"
-          >
-            {copiedEmail ? (
-              <Check className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-            ) : (
-              <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-            )}
-            <span>{copiedEmail ? "Copied rajkaransinghpc@gmail.com" : PROFILE.email}</span>
-            <kbd className="hidden rounded border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[10px] text-[#8E8E8E] sm:inline">
-              C
-            </kbd>
-          </button>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+            <PixelBand edge="bottom" />
+          </div>
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              aria-live="polite"
+              onClick={() => void copyEmail()}
+              className="btn-tactile font-mono-tech inline-flex items-center gap-2 rounded-lg border border-transparent px-1.5 py-1 text-xs text-[#9A9A9A] hover:border-[#242424] hover:bg-[#111111] hover:text-white"
+            >
+              {copiedEmail ? (
+                <Check className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+              ) : (
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>{copiedEmail ? "Copied rajkaransinghpc@gmail.com" : PROFILE.email}</span>
+              <kbd className="hidden rounded border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[10px] text-[#8E8E8E] sm:inline">
+                C
+              </kbd>
+            </button>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="btn-tactile font-mono-tech inline-flex items-center gap-1.5 rounded-lg border border-transparent px-1.5 py-1 text-xs text-[#9A9A9A] hover:border-[#242424] hover:bg-[#111111] hover:text-white"
-          >
-            <kbd className="hidden rounded border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[10px] text-[#8E8E8E] sm:inline">
-              T
-            </kbd>
-            <span>Top</span>
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="btn-tactile font-mono-tech inline-flex items-center gap-1.5 rounded-lg border border-transparent px-1.5 py-1 text-xs text-[#9A9A9A] hover:border-[#242424] hover:bg-[#111111] hover:text-white"
+            >
+              <kbd className="hidden rounded border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[10px] text-[#8E8E8E] sm:inline">
+                T
+              </kbd>
+              <span>Top</span>
+              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </footer>
       </main>
 
       {/* Translucent Frosted Architecture Modal */}

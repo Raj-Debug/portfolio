@@ -1,123 +1,40 @@
-import { useEffect, useRef } from "react";
-
-function ArchitecturalGeometry({ bright = false }: { bright?: boolean }) {
-  const strokeMain = bright ? "rgba(255, 255, 255, 0.22)" : "rgba(255, 255, 255, 0.055)";
-  const strokeSub = bright ? "rgba(255, 255, 255, 0.14)" : "rgba(255, 255, 255, 0.035)";
-  const nodeFill = bright ? "rgba(255, 255, 255, 0.45)" : "rgba(255, 255, 255, 0.12)";
-
-  return (
-    <svg
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="xMidYMid slice"
-      className="h-full w-full"
-      fill="none"
-      aria-hidden="true"
-    >
-      {/* Concentric drafting arcs radiating from upper central rail axis */}
-      <circle cx="720" cy="140" r="320" stroke={strokeSub} strokeWidth="1" />
-      <circle
-        cx="720"
-        cy="140"
-        r="460"
-        stroke={strokeMain}
-        strokeWidth="1"
-        strokeDasharray="4 8"
-      />
-      <circle cx="720" cy="140" r="610" stroke={strokeSub} strokeWidth="1" />
-      <circle
-        cx="720"
-        cy="140"
-        r="770"
-        stroke={strokeMain}
-        strokeWidth="1"
-        strokeDasharray="2 10"
-      />
-
-      {/* Counter-balancing wing arcs */}
-      <circle cx="110" cy="760" r="340" stroke={strokeSub} strokeWidth="1" />
-      <circle cx="1330" cy="760" r="340" stroke={strokeSub} strokeWidth="1" />
-
-      {/* Horizontal & diagonal precision datum lines extending outside rail margins */}
-      <line x1="0" y1="140" x2="1440" y2="140" stroke={strokeSub} strokeWidth="1" />
-      <line x1="0" y1="540" x2="1440" y2="540" stroke={strokeSub} strokeWidth="1" strokeDasharray="3 9" />
-      <line x1="720" y1="0" x2="180" y2="900" stroke={strokeSub} strokeWidth="1" />
-      <line x1="720" y1="0" x2="1260" y2="900" stroke={strokeSub} strokeWidth="1" />
-
-      {/* Outer margin framing rails & optical tick marks */}
-      <line x1="210" y1="0" x2="210" y2="900" stroke={strokeSub} strokeWidth="1" />
-      <line x1="1230" y1="0" x2="1230" y2="900" stroke={strokeSub} strokeWidth="1" />
-
-      <path d="M204 280h12M204 540h12M204 760h12" stroke={strokeMain} strokeWidth="1" />
-      <path d="M1224 280h12M1224 540h12M1224 760h12" stroke={strokeMain} strokeWidth="1" />
-
-      {/* Structural node points along arc intersections */}
-      <circle cx="210" cy="140" r="2.2" fill={nodeFill} />
-      <circle cx="1230" cy="140" r="2.2" fill={nodeFill} />
-      <circle cx="210" cy="540" r="2.2" fill={nodeFill} />
-      <circle cx="1230" cy="540" r="2.2" fill={nodeFill} />
-      <circle cx="260" cy="140" r="1.8" fill={nodeFill} />
-      <circle cx="1180" cy="140" r="1.8" fill={nodeFill} />
-    </svg>
-  );
-}
-
+/**
+ * Quiet dark night canvas in the outer margins featuring sparse single-pixel
+ * glints echoing the pixel-art portrait without distracting linework.
+ */
 export function BackdropCanvas() {
-  const layerRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = layerRef.current;
-    if (!el) return;
-
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!finePointer || reducedMotion) return;
-
-    let rafId = 0;
-    let targetX = window.innerWidth * 0.5;
-    let targetY = window.innerHeight * 0.2;
-
-    const applyPosition = () => {
-      rafId = 0;
-      el.style.setProperty("--cursor-x", `${targetX}px`);
-      el.style.setProperty("--cursor-y", `${targetY}px`);
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(applyPosition);
-      }
-    };
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   return (
     <div
-      ref={layerRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden lg:block"
     >
-      {/* Subtle monochrome atmospheric wash */}
-      <div className="backdrop-ambient-glow absolute inset-0" />
+      <svg
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        shapeRendering="crispEdges"
+        className="h-full w-full"
+        fill="#FFFFFF"
+      >
+        {/* Left margin sparse pixel stars */}
+        <rect x="116" y="132" width="3" height="3" fillOpacity="0.18" />
+        <rect x="234" y="218" width="2" height="2" fillOpacity="0.14" />
+        <rect x="88" y="388" width="2" height="2" fillOpacity="0.12" />
+        <rect x="262" y="544" width="3" height="3" fillOpacity="0.16" />
+        <rect x="148" y="712" width="2" height="2" fillOpacity="0.14" />
+        {/* Tiny pixel + cross */}
+        <rect x="184" y="310" width="2" height="6" fillOpacity="0.16" />
+        <rect x="182" y="312" width="6" height="2" fillOpacity="0.16" />
 
-      {/* Base spatial dot lattice */}
-      <div className="outer-dot-canvas absolute inset-0 opacity-85" />
-
-      {/* Resting fine architectural vector field */}
-      <div className="backdrop-vignette-mask absolute inset-0">
-        <ArchitecturalGeometry />
-      </div>
-
-      {/* Pointer-illuminated architectural linework highlight */}
-      <div className="backdrop-cursor-mask absolute inset-0">
-        <ArchitecturalGeometry bright />
-      </div>
+        {/* Right margin sparse pixel stars */}
+        <rect x="1312" y="114" width="3" height="3" fillOpacity="0.18" />
+        <rect x="1196" y="256" width="2" height="2" fillOpacity="0.13" />
+        <rect x="1348" y="438" width="2" height="2" fillOpacity="0.15" />
+        <rect x="1224" y="618" width="3" height="3" fillOpacity="0.16" />
+        <rect x="1294" y="758" width="2" height="2" fillOpacity="0.13" />
+        {/* Tiny pixel + cross */}
+        <rect x="1264" y="346" width="2" height="6" fillOpacity="0.16" />
+        <rect x="1262" y="348" width="6" height="2" fillOpacity="0.16" />
+      </svg>
     </div>
   );
 }

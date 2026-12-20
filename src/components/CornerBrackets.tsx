@@ -34,19 +34,25 @@ export function RailCrosshairs() {
         viewBox="0 0 9 9"
         width="9"
         height="9"
+        shapeRendering="crispEdges"
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[5px] -left-[5px] z-10 hidden text-[#4A4A4A] sm:block"
+        className="pointer-events-none absolute -top-[4.5px] -left-[4.5px] z-20 hidden text-[#4A4A4A] sm:block"
+        fill="currentColor"
       >
-        <path d="M4.5 0v9M0 4.5h9" stroke="currentColor" strokeWidth="1" />
+        <rect x="4" y="0" width="1" height="9" />
+        <rect x="0" y="4" width="9" height="1" />
       </svg>
       <svg
         viewBox="0 0 9 9"
         width="9"
         height="9"
+        shapeRendering="crispEdges"
         aria-hidden="true"
-        className="pointer-events-none absolute -top-[5px] -right-[5px] z-10 hidden text-[#4A4A4A] sm:block"
+        className="pointer-events-none absolute -top-[4.5px] -right-[4.5px] z-20 hidden text-[#4A4A4A] sm:block"
+        fill="currentColor"
       >
-        <path d="M4.5 0v9M0 4.5h9" stroke="currentColor" strokeWidth="1" />
+        <rect x="4" y="0" width="1" height="9" />
+        <rect x="0" y="4" width="9" height="1" />
       </svg>
     </>
   );
