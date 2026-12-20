@@ -26,3 +26,28 @@ export function CornerBrackets({ compact = false }: CornerBracketsProps) {
     </>
   );
 }
+
+export function RailCrosshairs() {
+  return (
+    <>
+      <svg
+        viewBox="0 0 9 9"
+        width="9"
+        height="9"
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-[5px] -left-[5px] z-10 hidden text-[#4A4A4A] sm:block"
+      >
+        <path d="M4.5 0v9M0 4.5h9" stroke="currentColor" strokeWidth="1" />
+      </svg>
+      <svg
+        viewBox="0 0 9 9"
+        width="9"
+        height="9"
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-[5px] -right-[5px] z-10 hidden text-[#4A4A4A] sm:block"
+      >
+        <path d="M4.5 0v9M0 4.5h9" stroke="currentColor" strokeWidth="1" />
+      </svg>
+    </>
+  );
+}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy, Layers, Mail, X } from "lucide-react";
 import { GitHubIcon, LeetCodeIcon } from "./components/BrandIcons";
-import { CornerBrackets } from "./components/CornerBrackets";
+import { CornerBrackets, RailCrosshairs } from "./components/CornerBrackets";
 import { ProjectLogoShowcase } from "./components/ProjectLogo";
 import { ProjectModal } from "./components/ProjectModal";
 import { ScrollMinimap } from "./components/ScrollMinimap";
@@ -157,7 +157,7 @@ export default function App() {
       {/* Centered Monochrome Architectural Rail */}
       <main
         id="main-content"
-        className="mx-auto min-h-screen max-w-[780px] bg-[#0A0A0A] sm:border-x sm:border-[#1E1E1E]"
+        className="hero-rail-sheen mx-auto min-h-screen max-w-[780px] bg-[#0A0A0A] sm:border-x sm:border-[#1E1E1E]"
       >
         {/* 1. Hero */}
         <section
@@ -165,7 +165,7 @@ export default function App() {
           className="hero-arrive px-5 pt-11 pb-10 sm:px-7 sm:pt-14 sm:pb-11"
         >
           <div className="flex items-center gap-4 sm:gap-5">
-            <div className="card-specular h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#2C2C2C] bg-[#111111] sm:h-24 sm:w-24">
+            <div className="card-specular h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-[#2C2C2C] bg-[#111111] ring-1 ring-white/[0.06] ring-offset-[3px] ring-offset-[#0A0A0A] sm:h-24 sm:w-24">
               <img
                 src="/avatar.jpg"
                 alt="Raj Karan Singh"
@@ -231,8 +231,9 @@ export default function App() {
         <section
           id="projects"
           aria-labelledby="projects-heading"
-          className="border-t border-[#1E1E1E] px-5 pt-9 pb-10 sm:px-7 sm:pt-10 sm:pb-11"
+          className="relative border-t border-[#1E1E1E] px-5 pt-9 pb-10 sm:px-7 sm:pt-10 sm:pb-11"
         >
+          <RailCrosshairs />
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <h2
               id="projects-heading"
@@ -265,7 +266,7 @@ export default function App() {
               return (
                 <article
                   key={project.id}
-                  className={`card-specular group overflow-hidden rounded-2xl border p-3.5 transition-[border-color,background-color,opacity] duration-200 sm:p-4 ${
+                  className={`card-specular group rounded-2xl border p-3.5 transition-[border-color,background-color,opacity] duration-200 sm:p-4 ${
                     selectedTech && matchesFilter
                       ? "border-white/55 bg-[#141414]"
                       : matchesFilter
@@ -277,9 +278,18 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => openProject(project)}
+                      onPointerMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
+                        e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+                        e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+                      }}
                       aria-label={`Inspect ${project.name} architecture`}
                       className="btn-tactile blueprint-grid relative md:col-span-5 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#242424] p-4 text-left group-hover:border-white/40"
                     >
+                      <span
+                        aria-hidden="true"
+                        className="blueprint-spotlight pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      />
                       <CornerBrackets compact />
                       <ProjectLogoShowcase projectId={project.id} />
                     </button>
@@ -299,17 +309,26 @@ export default function App() {
                         {project.stack.map((tech) => {
                           const isHighlighted = selectedTech === tech;
                           return (
-                            <li
-                              key={tech}
-                              title={tech}
-                              className={`inline-flex items-center rounded-md border p-1.5 transition-colors duration-150 ${
-                                isHighlighted
-                                  ? "border-white bg-white/15 text-white"
-                                  : "border-[#242424] bg-[#161616] text-[#D4D4D4]"
-                              }`}
-                            >
-                              <TechIcon name={tech} className="h-3.5 w-3.5" />
-                              <span className="sr-only">{tech}</span>
+                            <li key={tech} className="group/tech relative">
+                              <button
+                                type="button"
+                                aria-pressed={isHighlighted}
+                                aria-label={`Filter projects by ${tech}`}
+                                onClick={() => toggleTechFilter(tech)}
+                                className={`btn-tactile inline-flex items-center rounded-md border p-1.5 ${
+                                  isHighlighted
+                                    ? "border-white bg-white/15 text-white"
+                                    : "border-[#242424] bg-[#161616] text-[#D4D4D4] hover:border-white/45 hover:text-white"
+                                }`}
+                              >
+                                <TechIcon name={tech} className="h-3.5 w-3.5" />
+                              </button>
+                              <span
+                                aria-hidden="true"
+                                className="font-mono-tech pointer-events-none absolute -top-7 left-1/2 z-20 -translate-x-1/2 rounded border border-[#2E2E2E] bg-[#141414] px-1.5 py-0.5 text-[10px] whitespace-nowrap text-[#E5E5E5] opacity-0 shadow-lg transition-opacity duration-150 group-hover/tech:opacity-100 group-focus-within/tech:opacity-100"
+                              >
+                                {tech}
+                              </span>
                             </li>
                           );
                         })}
@@ -357,8 +376,9 @@ export default function App() {
         <section
           id="stack"
           aria-labelledby="stack-heading"
-          className="border-t border-[#1E1E1E] px-5 pt-9 pb-10 sm:px-7 sm:pt-10 sm:pb-11"
+          className="relative border-t border-[#1E1E1E] px-5 pt-9 pb-10 sm:px-7 sm:pt-10 sm:pb-11"
         >
+          <RailCrosshairs />
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <h2
               id="stack-heading"
@@ -370,8 +390,8 @@ export default function App() {
               className="h-[1px] flex-1 bg-gradient-to-r from-[#282828] to-transparent"
               aria-hidden="true"
             />
-            <span className="text-xs text-[#737373]">
-              Click a highlighted tool to filter projects
+            <span className="text-xs text-[#8E8E8E]">
+              Click a tool to filter projects
             </span>
           </div>
 
@@ -379,9 +399,9 @@ export default function App() {
             {STACK_CATEGORIES.map((category) => (
               <div
                 key={category.id}
-                className="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:gap-6 sm:px-5"
+                className="group/row flex flex-col gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-white/[0.015] sm:flex-row sm:items-center sm:gap-6 sm:px-5"
               >
-                <span className="w-32 shrink-0 text-xs font-medium text-[#8E8E8E]">
+                <span className="w-32 shrink-0 text-xs font-medium text-[#8E8E8E] transition-colors duration-150 group-hover/row:text-[#B5B5B5]">
                   {category.label}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -429,14 +449,15 @@ export default function App() {
         <section
           id="fun-tech-fact"
           aria-label="Here's a fun tech fact"
-          className="border-t border-[#1E1E1E] px-5 pt-9 pb-10 sm:px-7 sm:pt-10 sm:pb-11"
+          className="relative border-t border-[#1E1E1E] px-5 pt-9 pb-10 sm:px-7 sm:pt-10 sm:pb-11"
         >
+          <RailCrosshairs />
           <div className="card-specular rounded-2xl border border-[#242424] bg-[#111111] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-serif-editorial italic text-lg leading-none text-[#8E8E8E]">
                 here&apos;s a fun tech fact
               </span>
-              <span className="font-mono-tech inline-block rounded-md border border-[#262626] bg-[#161616] px-2.5 py-0.5 text-[11px] text-[#A3A3A3]">
+              <span className="font-mono-tech tabular-nums inline-block rounded-md border border-[#262626] bg-[#161616] px-2.5 py-0.5 text-[11px] text-[#A3A3A3]">
                 {funFact.tag}
               </span>
             </div>
@@ -448,9 +469,11 @@ export default function App() {
         </section>
 
         {/* Minimal B&W Utility Endcap */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1E1E1E] px-5 py-5 sm:px-7">
+        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-[#1E1E1E] px-5 py-5 sm:px-7">
+          <RailCrosshairs />
           <button
             type="button"
+            aria-live="polite"
             onClick={() => void copyEmail()}
             className="btn-tactile font-mono-tech inline-flex items-center gap-2 rounded-lg border border-transparent px-1.5 py-1 text-xs text-[#9A9A9A] hover:border-[#242424] hover:bg-[#111111] hover:text-white"
           >
@@ -460,7 +483,7 @@ export default function App() {
               <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             )}
             <span>{copiedEmail ? "Copied rajkaransinghpc@gmail.com" : PROFILE.email}</span>
-            <kbd className="hidden rounded border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[10px] text-[#7A7A7A] sm:inline">
+            <kbd className="hidden rounded border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[10px] text-[#8E8E8E] sm:inline">
               C
             </kbd>
           </button>
@@ -470,7 +493,7 @@ export default function App() {
             onClick={scrollToTop}
             className="btn-tactile font-mono-tech inline-flex items-center gap-1.5 rounded-lg border border-transparent px-1.5 py-1 text-xs text-[#9A9A9A] hover:border-[#242424] hover:bg-[#111111] hover:text-white"
           >
-            <kbd className="hidden rounded border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[10px] text-[#7A7A7A] sm:inline">
+            <kbd className="hidden rounded border border-[#262626] bg-[#141414] px-1.5 py-0.5 text-[10px] text-[#8E8E8E] sm:inline">
               T
             </kbd>
             <span>Top</span>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Layers, X } from "lucide-react";
 import type { ProjectItem } from "../data/portfolio";
 import { GitHubIcon } from "./BrandIcons";
@@ -13,10 +13,23 @@ interface ProjectModalProps {
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [activeStageIdx, setActiveStageIdx] = useState(0);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setActiveStageIdx(0);
   }, [project?.id]);
+
+  useEffect(() => {
+    if (!project) return;
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const raf = window.requestAnimationFrame(() => closeBtnRef.current?.focus());
+
+    return () => {
+      window.cancelAnimationFrame(raf);
+      previousFocusRef.current?.focus();
+    };
+  }, [project]);
 
   useEffect(() => {
     if (!project) return;
@@ -67,6 +80,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Close project architecture view"
@@ -93,7 +107,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <Layers className="h-3.5 w-3.5 text-white" aria-hidden="true" />
                 System Pipeline
               </span>
-              <span className="font-mono-tech text-[11px] text-[#7A7A7A]">
+              <span className="font-mono-tech text-[11px] text-[#8E8E8E]">
                 ← / → to step
               </span>
             </div>
@@ -132,7 +146,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <p className="mt-2.5 text-xs leading-relaxed text-[#B3B3B3] sm:text-sm">
                   {activeStage.summary}
                 </p>
-                <div className="font-mono-tech mt-3 text-[11px] text-[#737373]">
+                <div className="font-mono-tech mt-3 text-[11px] text-[#8E8E8E]">
                   Next: <span className="text-[#D4D4D4]">{activeStage.next}</span>
                 </div>
               </div>
@@ -167,7 +181,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         {/* Frosted Footer */}
         <div className="modal-header-frosted sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-5 py-3.5 sm:px-6">
-          <span className="font-mono-tech text-[11px] text-[#8A8A8A]">
+          <span className="font-mono-tech text-[11px] text-[#9A9A9A]">
             Esc to close
           </span>
           <div className="flex items-center gap-2.5">

@@ -47,8 +47,22 @@ export function ProjectBlueprint({ projectId, activeStageId }: ProjectBlueprintP
             Socket Room
           </text>
 
-          <path d="M96 50H112V90H122" stroke="#FFFFFF" strokeWidth="1.4" strokeOpacity={isArena ? 0.95 : 0.55} />
-          <path d="M96 130H112V90" stroke="#FFFFFF" strokeWidth="1.4" strokeOpacity={isArena ? 0.95 : 0.55} />
+          <path
+            d="M96 50H112V90H122"
+            stroke="#FFFFFF"
+            strokeWidth="1.4"
+            strokeOpacity={isArena ? 0.95 : 0.55}
+            strokeDasharray={isArena ? "4 4" : undefined}
+            className={isArena ? "flow-trace-active" : undefined}
+          />
+          <path
+            d="M96 130H112V90"
+            stroke="#FFFFFF"
+            strokeWidth="1.4"
+            strokeOpacity={isArena ? 0.95 : 0.55}
+            strokeDasharray={isArena ? "4 4" : undefined}
+            className={isArena ? "flow-trace-active" : undefined}
+          />
           <circle cx="112" cy="90" r="2.6" fill="#FFFFFF" />
         </g>
 
@@ -68,7 +82,14 @@ export function ProjectBlueprint({ projectId, activeStageId }: ProjectBlueprintP
 
         {/* Judge0 & Elo */}
         <g opacity={!activeStageId || isJudge ? 1 : 0.48}>
-          <path d="M210 90H228" stroke="#FFFFFF" strokeWidth="1.4" strokeOpacity={isJudge ? 0.95 : 0.55} />
+          <path
+            d="M210 90H228"
+            stroke="#FFFFFF"
+            strokeWidth="1.4"
+            strokeOpacity={isJudge ? 0.95 : 0.55}
+            strokeDasharray={isJudge ? "4 4" : undefined}
+            className={isJudge ? "flow-trace-active" : undefined}
+          />
           <polygon points="228,87 234,90 228,93" fill="#FFFFFF" />
 
           <rect x="234" y="34" width="74" height="44" rx="6" {...nodeProps(isJudge)} />
@@ -115,7 +136,14 @@ export function ProjectBlueprint({ projectId, activeStageId }: ProjectBlueprintP
           <text x="59" y="61" textAnchor="middle" fill="#8A8A8A" fontSize="7.8" fontFamily="JetBrains Mono, monospace">
             idempotent
           </text>
-          <path d="M104 49H126" stroke="#FFFFFF" strokeWidth="1.4" strokeOpacity={isWaiting ? 0.95 : 0.55} />
+          <path
+            d="M104 49H126"
+            stroke="#FFFFFF"
+            strokeWidth="1.4"
+            strokeOpacity={isWaiting ? 0.95 : 0.55}
+            strokeDasharray={isWaiting ? "4 4" : undefined}
+            className={isWaiting ? "flow-trace-active" : undefined}
+          />
           <circle cx="126" cy="49" r="2.3" fill="#FFFFFF" />
         </g>
 
@@ -135,7 +163,14 @@ export function ProjectBlueprint({ projectId, activeStageId }: ProjectBlueprintP
         <path d="M60 100H264" stroke="#363636" strokeWidth="1.2" />
 
         <g opacity={!activeStageId || isProcessing ? 1 : 0.48}>
-          <path d="M60 100V114" stroke="#FFFFFF" strokeWidth="1.2" strokeOpacity={isProcessing ? 0.95 : 0.4} />
+          <path
+            d="M60 100V114"
+            stroke="#FFFFFF"
+            strokeWidth="1.2"
+            strokeOpacity={isProcessing ? 0.95 : 0.4}
+            strokeDasharray={isProcessing ? "4 4" : undefined}
+            className={isProcessing ? "flow-trace-active" : undefined}
+          />
           <rect x="14" y="114" width="92" height="44" rx="6" {...nodeProps(isProcessing)} />
           <text x="60" y="133" textAnchor="middle" fill="#F5F5F5" fontSize="9" fontFamily="JetBrains Mono, monospace">
             Webhook
@@ -146,7 +181,14 @@ export function ProjectBlueprint({ projectId, activeStageId }: ProjectBlueprintP
         </g>
 
         <g opacity={!activeStageId || isDelayed ? 1 : 0.48}>
-          <path d="M162 100V114" stroke="#FFFFFF" strokeWidth="1.2" strokeOpacity={isDelayed ? 0.95 : 0.4} />
+          <path
+            d="M162 100V114"
+            stroke="#FFFFFF"
+            strokeWidth="1.2"
+            strokeOpacity={isDelayed ? 0.95 : 0.4}
+            strokeDasharray={isDelayed ? "4 4" : undefined}
+            className={isDelayed ? "flow-trace-active" : undefined}
+          />
           <rect x="116" y="114" width="92" height="44" rx="6" {...nodeProps(isDelayed)} />
           <text x="162" y="133" textAnchor="middle" fill="#F5F5F5" fontSize="9" fontFamily="JetBrains Mono, monospace">
             Backoff
@@ -157,7 +199,14 @@ export function ProjectBlueprint({ projectId, activeStageId }: ProjectBlueprintP
         </g>
 
         <g opacity={!activeStageId || isDead ? 1 : 0.48}>
-          <path d="M264 100V114" stroke="#FFFFFF" strokeWidth="1.2" strokeOpacity={isDead ? 0.95 : 0.4} />
+          <path
+            d="M264 100V114"
+            stroke="#FFFFFF"
+            strokeWidth="1.2"
+            strokeOpacity={isDead ? 0.95 : 0.4}
+            strokeDasharray={isDead ? "4 4" : undefined}
+            className={isDead ? "flow-trace-active" : undefined}
+          />
           <rect x="218" y="114" width="88" height="44" rx="6" {...nodeProps(isDead)} />
           <text x="262" y="133" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
             DLQ
@@ -191,8 +240,20 @@ export function ProjectBlueprint({ projectId, activeStageId }: ProjectBlueprintP
           SDP Offer · ICE · TTL
         </text>
 
-        <path d="M74 41H56V84" stroke={isSignaling ? "#FFFFFF" : "#3E3E3E"} strokeWidth="1.2" strokeDasharray="3 3" />
-        <path d="M246 41H264V84" stroke={isSignaling ? "#FFFFFF" : "#3E3E3E"} strokeWidth="1.2" strokeDasharray="3 3" />
+        <path
+          d="M74 41H56V84"
+          stroke={isSignaling ? "#FFFFFF" : "#3E3E3E"}
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+          className={isSignaling ? "flow-trace-active" : undefined}
+        />
+        <path
+          d="M246 41H264V84"
+          stroke={isSignaling ? "#FFFFFF" : "#3E3E3E"}
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+          className={isSignaling ? "flow-trace-active" : undefined}
+        />
       </g>
 
       {/* Peers */}
@@ -216,7 +277,14 @@ export function ProjectBlueprint({ projectId, activeStageId }: ProjectBlueprintP
 
       {/* Direct DataChannel */}
       <g opacity={!activeStageId || isTransfer ? 1 : 0.48}>
-        <path d="M98 111H222" stroke="#FFFFFF" strokeWidth="1.5" strokeOpacity={isTransfer ? 0.95 : 0.65} />
+        <path
+          d="M98 111H222"
+          stroke="#FFFFFF"
+          strokeWidth="1.5"
+          strokeOpacity={isTransfer ? 0.95 : 0.65}
+          strokeDasharray={isTransfer ? "4 4" : undefined}
+          className={isTransfer ? "flow-trace-active" : undefined}
+        />
         <circle cx="114" cy="111" r="2.3" fill="#FFFFFF" />
         <circle cx="206" cy="111" r="2.3" fill="#FFFFFF" />
         <rect x="119" y="98" width="82" height="26" rx="5" {...nodeProps(isTransfer)} />

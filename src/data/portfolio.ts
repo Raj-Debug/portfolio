@@ -114,7 +114,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: "Real-time 1v1 competitive coding arena with live judging and Elo ratings.",
     summary:
       "Players match into head-to-head DSA and Codeforces duels with Redis queue matchmaking, synchronized timers, Monaco Editor, and Judge0 test verification.",
-    liveUrl: "https://bit-fight.vercel.app",
+    liveUrl: "https://bitfight.vercel.app",
     repoUrl: "https://github.com/Raj-Debug/Bit-Fight",
     stack: [
       "React",

@@ -160,11 +160,84 @@ const MONO_MARKS: Record<string, { label: string; svg?: ReactNode }> = {
       </svg>
     ),
   },
-  JavaScript: { label: "JS" },
-  "C++": { label: "C++" },
-  Python: { label: "Py" },
-  SQL: { label: "SQL" },
-  Express: { label: "ex" },
+  JavaScript: {
+    label: "JavaScript",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="3" stroke="currentColor" strokeWidth="1.4" />
+        <path
+          d="M10.5 10.5v4.3a1.7 1.7 0 0 1-3.2.8M17.2 11.4c-.3-.6-.9-.9-1.7-.9-1 0-1.7.5-1.7 1.3 0 1.8 3.5 1 3.5 3 0 .9-.8 1.5-1.9 1.5-.9 0-1.6-.4-2-1"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  "C++": {
+    label: "C++",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" aria-hidden="true">
+        <path
+          d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4L12 2.8Z"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M11.6 9.3a3.6 3.6 0 1 0 0 5.4M13.5 12h2.8M14.9 10.6v2.8M17.3 12h1.6"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinecap="round"
+        />
+      </svg>
+    ),
+  },
+  Python: {
+    label: "Python",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" aria-hidden="true">
+        <path
+          d="M12 3.5c-2.8 0-3.5 1.2-3.5 2.7v1.8h4.5v1H7.2C5 9 3.8 10.4 3.8 12.6s1.1 3.4 3.2 3.4h1.5v-1.8c0-1.5 1.2-2.7 2.8-2.7h4.2c1.2 0 2-.9 2-2V6.2c0-1.6-1.3-2.7-5.5-2.7Z"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12 20.5c2.8 0 3.5-1.2 3.5-2.7V16H11v-1h5.8c2.2 0 3.4-1.4 3.4-3.6S19.1 8 17 8h-1.5v1.8c0 1.5-1.2 2.7-2.8 2.7H8.5c-1.2 0-2 .9-2 2v3.3c0 1.6 1.3 2.7 5.5 2.7Z"
+          stroke="currentColor"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  SQL: {
+    label: "SQL",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" aria-hidden="true">
+        <rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" strokeWidth="1.4" />
+        <line x1="3.5" y1="9.5" x2="20.5" y2="9.5" stroke="currentColor" strokeWidth="1.4" />
+        <line x1="9.5" y1="9.5" x2="9.5" y2="19.5" stroke="currentColor" strokeWidth="1.35" />
+        <line x1="15" y1="9.5" x2="15" y2="19.5" stroke="currentColor" strokeWidth="1.35" />
+      </svg>
+    ),
+  },
+  Express: {
+    label: "Express",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" aria-hidden="true">
+        <path
+          d="M4.5 12h6.8c0-2.1-1.3-3.5-3.4-3.5S4.5 10 4.5 12.2c0 2.3 1.4 3.8 3.6 3.8 1.2 0 2.2-.5 2.8-1.3M13.5 9l6 7M19.5 9l-6 7"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
   Tailwind: {
     label: "Tailwind CSS",
     svg: (
@@ -191,8 +264,33 @@ const MONO_MARKS: Record<string, { label: string; svg?: ReactNode }> = {
       </svg>
     ),
   },
-  JWT: { label: "JWT" },
-  Monaco: { label: "{}" },
+  JWT: {
+    label: "JWT",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" aria-hidden="true">
+        <path
+          d="M12 3.5v4.8M12 15.7v4.8M4.6 7.8l4.2 2.4M15.2 13.8l4.2 2.4M19.4 7.8l-4.2 2.4M8.8 13.8l-4.2 2.4"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+      </svg>
+    ),
+  },
+  Monaco: {
+    label: "Monaco",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" className="h-full w-full" aria-hidden="true">
+        <path
+          d="M9 5.5c-1.4 0-2 .8-2 2v3c0 .9-.6 1.5-1.5 1.5.9 0 1.5.6 1.5 1.5v3c0 1.2.6 2 2 2M15 5.5c1.4 0 2 .8 2 2v3c0 .9.6 1.5 1.5 1.5-.9 0-1.5.6-1.5 1.5v3c0 1.2-.6 2-2 2"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
   LLMs: {
     label: "LLMs",
     svg: (
@@ -271,7 +369,8 @@ export function TechIcon({ name, className = "h-4 w-4" }: TechIconProps) {
 
   return (
     <span
-      className={`font-mono-tech inline-flex shrink-0 items-center justify-center rounded border border-[#2E2E2E] bg-[#161616] px-1 text-[9px] font-semibold tracking-tight text-[#D4D4D4] ${className}`}
+      translate="no"
+      className="font-mono-tech inline-flex h-3.5 min-w-3.5 shrink-0 items-center justify-center px-0.5 text-[10px] font-semibold leading-none tracking-tight text-[#E5E5E5]"
       aria-hidden="true"
     >
       {entry.label}

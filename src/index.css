@@ -8,7 +8,7 @@
   --border-strong: #3c3c3c;
   --text-primary: #f5f5f5;
   --text-secondary: #a3a3a3;
-  --text-muted: #7a7a7a;
+  --text-muted: #8e8e8e;
   --accent-mono: #ffffff;
 }
 
@@ -80,6 +80,16 @@ p {
   background-size: 24px 24px;
 }
 
+/* Subtle top architectural rail sheen */
+.hero-rail-sheen {
+  background-image: radial-gradient(
+    ellipse 85% 32% at 50% 0%,
+    rgba(255, 255, 255, 0.032),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+}
+
 section[id] {
   scroll-margin-top: 2rem;
 }
@@ -98,6 +108,26 @@ section[id] {
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 20px 20px;
+}
+
+/* Pointer-tracked monochrome radial sheen inside blueprint plates */
+.blueprint-spotlight {
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.085),
+    transparent 68%
+  );
+}
+
+/* Active stage signal flow trace in modal blueprint SVGs */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.flow-trace-active {
+  animation: flow-dash 1.2s linear infinite;
 }
 
 /* Instant pointer-down compression for tactile physical response */
@@ -177,7 +207,8 @@ a {
   }
 
   .modal-materialize,
-  .hero-arrive {
+  .hero-arrive,
+  .flow-trace-active {
     animation: none;
   }
 
