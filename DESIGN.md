@@ -11,23 +11,30 @@ colors:
   ink-muted: "#3d589c"
   ink-accent: "#1649c4"
   ink-border: "#c7d6fa"
+  ink-scroll: "#a9c2fb"
   ink-shadow: "#dce6fe"
 typography:
   display:
-    fontFamily: "Pixelify Sans, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "2rem"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.875rem"
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: "-0.015em"
+    letterSpacing: "-0.025em"
   heading:
-    fontFamily: "Pixelify Sans, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "1.25rem"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
     fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.015em"
   body:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "0em"
+  body-sm:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
@@ -37,6 +44,18 @@ typography:
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0em"
+  caption:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.6875rem"
+    fontWeight: 500
+    lineHeight: 1.35
+    letterSpacing: "0em"
+  micro:
+    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.625rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.05em"
 rounded:
   none: "0px"
 spacing:
@@ -49,7 +68,7 @@ components:
   button-primary:
     backgroundColor: "{colors.ink-primary}"
     textColor: "{colors.paper-surface}"
-    typography: "{typography.mono}"
+    typography: "{typography.body}"
     rounded: "{rounded.none}"
     padding: "4px 12px"
   button-primary-hover:
@@ -98,13 +117,13 @@ Palette contrast derives strictly from royal ink concentrations on bright paper 
 **The Single-Pigment Hierarchy Rule.** Secondary metadata and muted captions must use desaturated ink tints (`#284387`, `#3d589c`, `#c7d6fa`), never neutral gray hex codes (`#737373`, `#a3a3a3`).
 
 ## Typography
-**Display / Body / Mono Fonts:** `Pixelify Sans` handles display names, section titles, project titles, action buttons, and tooltips; `Hanken Grotesk` handles bios, taglines, technical descriptions, and tech facts for smooth reading; `JetBrains Mono` is reserved strictly for protocol routes, Redis keys, footer email copy, and pipeline node telemetry.
+**Display / Body / Mono Fonts:** `Hanken Grotesk` handles display names, section titles, project titles, action buttons, stack labels, and readable body prose (`-0.02em` to `-0.025em` display tracking); `JetBrains Mono` handles technical category badges (`REDIS QUEUE`, `1V1 ARENA`, `P2P WEBRTC`), keyboard caps, protocol routes, Redis keys, footer email copy, and pipeline telemetry.
 
 ### Hierarchy
-- **Hero Name** (`Pixelify Sans`, `700`, `26px` mobile / `32px` desktop, line-height `1`, tracking `-0.015em`): Immediate pixel focal identity next to the portrait.
-- **Section Heading & Project Title** (`Pixelify Sans`, `700`, `20px` section / `24px–26px` project, line-height `1`–`1.2`, tracking `-0.01em` to `-0.015em`): Distinct bitmap silhouette separating sections and card headers.
-- **Body & Fact Prose** (`Hanken Grotesk`, `400`, `14px–16px`, line-height `1.6`, measure `max-w-[68ch]`): Effortless scanability inside cards, modal copy, and tech facts.
-- **Pipeline Routes & Keys** (`JetBrains Mono`, `400–600`, `11px–12px`): Monospace technical truth inside modal stage cards, SVGs, and copy-email bar.
+- **Hero Name** (`Hanken Grotesk`, `700`, `24px` mobile / `30px` desktop, line-height `1`, tracking `-0.025em`): Clean crisp geometric focal identity next to the pixel-framed portrait.
+- **Section Heading & Project Title** (`Hanken Grotesk`, `700`, `18px` section / `20px–24px` project, line-height `1`–`1.2`, tracking `-0.015em` to `-0.02em`): Immediate legibility across card rows and ledger titles.
+- **Body & Fact Prose** (`Hanken Grotesk`, `400`, `14px–16px`, line-height `1.6`, measure `max-w-[68ch]`): Effortless scanability inside cards, modal copy, and everyday tech facts.
+- **Pipeline Routes, Keys & Micro-Badges** (`JetBrains Mono`, `400–600`, `10px–12px`): Sharp technical contrast on badge tags, tooltips, modal telemetry, and copy-email bar.
 
 ## Layout
 A single centered `max-w-[780px]` print sheet flanked by optional `sm:border-x` ink hairlines and outer margin pixel register marks (`lg:block`), dividing cleanly into four vertical bands plus utility footer: Hero (`pt-15 pb-10 sm:pt-[72px] sm:pb-11`), Projects (`pt-9 pb-10`), Stack ledger (`pt-9 pb-10`), Fun Tech Fact (`pt-9 pb-10`), and Footer (`pt-5 pb-14`).
@@ -123,12 +142,12 @@ Elevation uses crisp stepped pixel ink-wash relief (`#dce6fe`) and flat border w
 All cards, buttons, tech badges, portrait frames, modal plates, blueprint nodes, and scrollbar thumbs use crisp `0px` square pixel geometry with integer `shapeRendering="crispEdges"` SVG pixels (`PixelBand` `5px` Bayer matrix squares, `PixelCornerCluster` `3px` staircase).
 
 ## Components
-- **Primary Button (`Live` / `Live Demo`):** Sharp `0px` pixel frame, `#0a2463` Prussian ink fill with `#ffffff` `Pixelify Sans` text, `2px 2px 0 #b3c9fa` pixel relief, brightening to `#1649c4` on hover and compressing `1px` on pointer-down.
+- **Primary Button (`Live` / `Live Demo`):** Sharp `0px` pixel frame, `#0a2463` Prussian ink fill with `#ffffff` `Hanken Grotesk` text, `2px 2px 0 #b3c9fa` pixel relief, brightening to `#1649c4` on hover and compressing `1px` on pointer-down.
 - **Secondary Button (`GitHub`, `Architecture`, Hero Links):** Crisp `1px solid #96b4f9` border on `#ffffff` or `#f4f7ff` wash with `#0a2463` text (`px-2.5 py-1` / `px-3 py-1`), filling to `#0a2463` + white text or `#eef4ff` on hover.
-- **Tech Chip & Filter Toggle:** Compact pixel tile (`border-[#c7d6fa] bg-[#f4f7ff] text-[#0a2463]`) with unified `14px` monochrome vector SVGs (`text-current`); clicking toggles active `#0a2463` white-text inversion simultaneously across Projects and Stack, with `Pixelify Sans` hover tooltips (`#0a2463`).
+- **Tech Chip & Filter Toggle:** Compact pixel tile (`border-[#c7d6fa] bg-[#f4f7ff] text-[#0a2463]`) with unified `14px` monochrome vector SVGs (`text-current`); clicking toggles active `#0a2463` white-text inversion simultaneously across Projects and Stack, with `JetBrains Mono` hover tooltips (`#0a2463`).
 - **Project Logo Thumbnail:** Unadorned `#f4f7ff` plate (`aspect-[16/10]`, `border-[#c7d6fa]`) displaying the colorized square glyph beside bold `#0a2463` wordmark and clean category tag—strictly free of background patterns, corner brackets, or extra marks.
 - **Cyanotype Architecture Modal:** `#ffffff` `2px solid #0a2463` dialog with sticky `.modal-header-frosted` chrome, `16px` cyanotype dotted `#f4f7ff` diagram canvas (`ProjectBlueprint`), animated cobalt dashed packet traces (`.flow-trace-active`), keyboard arrow stage stepper (`waiting` / `processing` / `delayed` / `dead`), and automatic focus restoration on close.
-- **Scroll Wayfinder (`ScrollMinimap`):** Left-margin vertical ink rail (`#d1dffe`) with `14` proximity-weighted pixel ticks sharpening to `2px` `#0a2463` on the current section, revealing `Pixelify Sans` labels on hover/focus.
+- **Scroll Wayfinder (`ScrollMinimap`):** Left-margin vertical ink rail (`#d1dffe`) with `14` proximity-weighted pixel ticks sharpening to `2px` `#0a2463` on the current section, revealing `JetBrains Mono` labels on hover/focus.
 
 ## Do's and Don'ts
 ### Do:

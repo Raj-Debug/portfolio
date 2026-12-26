@@ -111,7 +111,7 @@ export function ScrollMinimap({ scrollProgress }: { scrollProgress: number }) {
             />
             {anchor && (
               <span
-                className={`font-pixel pointer-events-none border border-[#C7D6FA] bg-white px-1.5 py-0.5 text-[11px] leading-none tracking-wide transition-opacity duration-150 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100 ${
+                className={`font-mono-tech pointer-events-none border border-[#C7D6FA] bg-white px-1.5 py-0.5 text-[10px] leading-none tracking-wide transition-opacity duration-150 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100 ${
                   activeId === anchor.id
                     ? "border-[#0A2463] font-semibold text-[#0A2463]"
                     : "text-[#3D589C]"

@@ -67,10 +67,6 @@ p {
   text-wrap: pretty;
 }
 
-.font-pixel {
-  font-family: "Pixelify Sans", ui-monospace, SFMono-Regular, monospace;
-}
-
 .font-mono-tech {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }

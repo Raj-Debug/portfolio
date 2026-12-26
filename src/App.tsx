@@ -143,7 +143,7 @@ export default function App() {
 
       <a
         href="#main-content"
-        className="font-pixel sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:border-2 focus:border-[#0A2463] focus:bg-white focus:px-3 focus:py-1.5 focus:text-xs focus:text-[#0A2463]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:border-2 focus:border-[#0A2463] focus:bg-white focus:px-3 focus:py-1.5 focus:text-xs focus:font-semibold focus:text-[#0A2463]"
       >
         Skip to content
       </a>
@@ -191,7 +191,7 @@ export default function App() {
             <div className="min-w-0 flex-1">
               <h1
                 id="hero-name"
-                className="font-pixel text-[26px] font-bold leading-none tracking-[-0.015em] text-[#0A2463] sm:text-[32px]"
+                className="text-2xl font-bold leading-none tracking-[-0.025em] text-[#0A2463] sm:text-[30px]"
               >
                 {PROFILE.name}
               </h1>
@@ -206,7 +206,7 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="GitHub profile (Raj-Debug)"
-                  className="btn-pixel font-pixel inline-flex items-center gap-1.5 border border-[#96B4F9] bg-[#F4F7FF] px-2.5 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#0A2463] hover:text-white"
+                  className="btn-pixel inline-flex items-center gap-1.5 border border-[#96B4F9] bg-[#F4F7FF] px-2.5 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#0A2463] hover:text-white"
                 >
                   <GitHubIcon className="h-3.5 w-3.5" />
                   <span>GitHub</span>
@@ -217,7 +217,7 @@ export default function App() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="LeetCode profile (caughtandbowled)"
-                  className="btn-pixel font-pixel inline-flex items-center gap-1.5 border border-[#96B4F9] bg-[#F4F7FF] px-2.5 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#0A2463] hover:text-white"
+                  className="btn-pixel inline-flex items-center gap-1.5 border border-[#96B4F9] bg-[#F4F7FF] px-2.5 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#0A2463] hover:text-white"
                 >
                   <LeetCodeIcon className="h-3.5 w-3.5" />
                   <span>caughtandbowled</span>
@@ -229,7 +229,7 @@ export default function App() {
                   rel="noreferrer"
                   aria-label={`Email ${PROFILE.name} (${PROFILE.email})`}
                   title={PROFILE.email}
-                  className="btn-pixel font-pixel inline-flex items-center gap-1.5 border border-[#96B4F9] bg-[#F4F7FF] px-2.5 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#0A2463] hover:text-white"
+                  className="btn-pixel inline-flex items-center gap-1.5 border border-[#96B4F9] bg-[#F4F7FF] px-2.5 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#0A2463] hover:text-white"
                 >
                   <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Mail</span>
@@ -249,7 +249,7 @@ export default function App() {
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <h2
               id="projects-heading"
-              className="font-pixel text-xl font-bold tracking-[-0.01em] text-[#0A2463]"
+              className="text-lg font-bold tracking-[-0.015em] text-[#0A2463]"
             >
               Projects
             </h2>
@@ -259,7 +259,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSelectedTech(null)}
-                className="btn-pixel font-pixel inline-flex items-center gap-1.5 border border-[#0A2463] bg-[#0A2463] px-2.5 py-1 text-xs font-medium text-white shadow-[2px_2px_0_#A6BFF9] hover:bg-[#1649C4]"
+                className="btn-pixel inline-flex items-center gap-1.5 border border-[#0A2463] bg-[#0A2463] px-2.5 py-1 text-xs font-medium text-white shadow-[2px_2px_0_#A6BFF9] hover:bg-[#1649C4]"
               >
                 <span>Filtered by {selectedTech}</span>
                 <X className="h-3 w-3" aria-hidden="true" />
@@ -295,7 +295,7 @@ export default function App() {
 
                     <div className="flex flex-col justify-between gap-3 md:col-span-7">
                       <div>
-                        <h3 className="font-pixel text-2xl font-bold leading-none tracking-[-0.015em] text-[#0A2463] sm:text-[26px]">
+                        <h3 className="text-xl font-bold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-2xl">
                           {project.name}
                         </h3>
 
@@ -324,7 +324,7 @@ export default function App() {
                               </button>
                               <span
                                 aria-hidden="true"
-                                className="font-pixel pointer-events-none absolute -top-7 left-1/2 z-20 -translate-x-1/2 border border-[#0A2463] bg-[#0A2463] px-1.5 py-0.5 text-[11px] leading-none whitespace-nowrap text-white opacity-0 shadow-[2px_2px_0_#C7D6FA] transition-opacity duration-150 group-hover/tech:opacity-100 group-focus-within/tech:opacity-100"
+                                className="font-mono-tech pointer-events-none absolute -top-7 left-1/2 z-20 -translate-x-1/2 border border-[#0A2463] bg-[#0A2463] px-1.5 py-0.5 text-[10px] leading-none whitespace-nowrap text-white opacity-0 shadow-[2px_2px_0_#C7D6FA] transition-opacity duration-150 group-hover/tech:opacity-100 group-focus-within/tech:opacity-100"
                               >
                                 {tech}
                               </span>
@@ -339,7 +339,7 @@ export default function App() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="btn-pixel font-pixel inline-flex items-center gap-1 border border-[#0A2463] bg-[#0A2463] px-3 py-1 text-xs font-semibold text-white shadow-[2px_2px_0_#B3C9FA] hover:border-[#1649C4] hover:bg-[#1649C4]"
+                            className="btn-pixel inline-flex items-center gap-1 border border-[#0A2463] bg-[#0A2463] px-3 py-1 text-xs font-semibold text-white shadow-[2px_2px_0_#B3C9FA] hover:border-[#1649C4] hover:bg-[#1649C4]"
                           >
                             Live
                             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -349,7 +349,7 @@ export default function App() {
                           href={project.repoUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="btn-pixel font-pixel inline-flex items-center gap-1 border border-[#96B4F9] bg-white px-3 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#EEF4FF]"
+                          className="btn-pixel inline-flex items-center gap-1 border border-[#96B4F9] bg-white px-3 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#EEF4FF]"
                         >
                           <GitHubIcon className="h-3.5 w-3.5" />
                           GitHub
@@ -357,7 +357,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => openProject(project)}
-                          className="btn-pixel font-pixel inline-flex items-center gap-1 border border-[#96B4F9] bg-[#F4F7FF] px-3 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#E5EEFF]"
+                          className="btn-pixel inline-flex items-center gap-1 border border-[#96B4F9] bg-[#F4F7FF] px-3 py-1 text-xs font-medium text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#E5EEFF]"
                         >
                           <Layers className="h-3.5 w-3.5 text-[#1649C4]" aria-hidden="true" />
                           Architecture
@@ -381,7 +381,7 @@ export default function App() {
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <h2
               id="stack-heading"
-              className="font-pixel text-xl font-bold tracking-[-0.01em] text-[#0A2463]"
+              className="text-lg font-bold tracking-[-0.015em] text-[#0A2463]"
             >
               Stack
             </h2>
@@ -397,7 +397,7 @@ export default function App() {
                 key={category.id}
                 className="group/row flex flex-col gap-3 px-4 py-3.5 transition-colors duration-150 hover:bg-[#F7FAFF] sm:flex-row sm:items-center sm:gap-6 sm:px-5"
               >
-                <span className="font-pixel w-32 shrink-0 text-[13px] font-semibold text-[#3D589C] transition-colors duration-150 group-hover/row:text-[#0A2463]">
+                <span className="w-32 shrink-0 text-xs font-semibold text-[#3D589C] transition-colors duration-150 group-hover/row:text-[#0A2463]">
                   {category.label}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -451,7 +451,7 @@ export default function App() {
           <div className="pixel-card relative overflow-hidden border border-[#B5C9F7] bg-[#F6F9FF] p-5 sm:p-6">
             <PixelCornerCluster />
 
-            <span className="font-pixel relative z-10 text-base font-semibold leading-none text-[#1649C4]">
+            <span className="relative z-10 text-sm italic font-semibold leading-none text-[#1649C4]">
               here&apos;s a fun tech fact
             </span>
 
@@ -480,7 +480,7 @@ export default function App() {
                 <Copy className="h-3.5 w-3.5 text-[#1649C4]" aria-hidden="true" />
               )}
               <span>{copiedEmail ? "Copied rajkaransinghpc@gmail.com" : PROFILE.email}</span>
-              <kbd className="font-pixel hidden border border-[#B5C9F7] bg-[#F4F7FF] px-1.5 py-0.5 text-[10px] text-[#1649C4] sm:inline">
+              <kbd className="font-mono-tech hidden border border-[#B5C9F7] bg-[#F4F7FF] px-1.5 py-0.5 text-[10px] text-[#1649C4] sm:inline">
                 C
               </kbd>
             </button>
@@ -490,10 +490,10 @@ export default function App() {
               onClick={scrollToTop}
               className="btn-pixel font-mono-tech inline-flex items-center gap-1.5 border border-transparent px-1.5 py-1 text-xs text-[#284387] hover:border-[#B5C9F7] hover:bg-[#F4F7FF] hover:text-[#0A2463]"
             >
-              <kbd className="font-pixel hidden border border-[#B5C9F7] bg-[#F4F7FF] px-1.5 py-0.5 text-[10px] text-[#1649C4] sm:inline">
+              <kbd className="font-mono-tech hidden border border-[#B5C9F7] bg-[#F4F7FF] px-1.5 py-0.5 text-[10px] text-[#1649C4] sm:inline">
                 T
               </kbd>
-              <span className="font-pixel text-xs font-semibold">Top</span>
+              <span className="text-xs font-semibold">Top</span>
               <ArrowUp className="h-3.5 w-3.5 text-[#1649C4]" aria-hidden="true" />
             </button>
           </div>

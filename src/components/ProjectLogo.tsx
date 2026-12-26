@@ -154,7 +154,7 @@ export function ProjectLogoShowcase({ projectId }: { projectId: ProjectId }) {
           </div>
           <span className="text-lg font-bold tracking-tight text-[#0A2463]">Harbor</span>
         </div>
-        <span className="font-pixel border border-[#96B4F9] bg-[#E8F0FF] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#0A2463]">
+        <span className="font-mono-tech border border-[#96B4F9] bg-[#E8F0FF] px-2 py-0.5 text-[10px] font-semibold tracking-widest text-[#0A2463]">
           REDIS QUEUE
         </span>
       </div>
@@ -168,11 +168,11 @@ export function ProjectLogoShowcase({ projectId }: { projectId: ProjectId }) {
           <div className="h-11 w-11 overflow-hidden border-2 border-[#0A2463] bg-[#090A0C] shadow-[2px_2px_0_#C7D7FE]">
             <BitFightGlyph />
           </div>
-          <span className="font-pixel text-xl font-bold tracking-wider text-[#0A2463]">
+          <span className="font-mono-tech text-lg font-bold tracking-wider text-[#0A2463]">
             BITFIGHT
           </span>
         </div>
-        <span className="font-pixel border border-[#D49B35]/70 bg-[#FDF5E4] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#6B4300]">
+        <span className="font-mono-tech border border-[#D49B35]/70 bg-[#FDF5E4] px-2 py-0.5 text-[10px] font-semibold tracking-widest text-[#6B4300]">
           1V1 ARENA
         </span>
       </div>
@@ -189,7 +189,7 @@ export function ProjectLogoShowcase({ projectId }: { projectId: ProjectId }) {
           droplink<span className="text-[#1649C4]">.</span>
         </span>
       </div>
-      <span className="font-pixel border border-[#96B4F9] bg-[#E8F0FF] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#1649C4]">
+      <span className="font-mono-tech border border-[#96B4F9] bg-[#E8F0FF] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#1649C4]">
         P2P WEBRTC
       </span>
     </div>
