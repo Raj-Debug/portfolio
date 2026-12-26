@@ -72,7 +72,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="min-w-0">
               <h2
                 id="project-modal-title"
-                className="font-serif-ink text-[26px] font-semibold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-[30px]"
+                className="text-xl font-bold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-2xl"
               >
                 {project.name}
               </h2>

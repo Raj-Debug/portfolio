@@ -30,10 +30,10 @@
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Bricolage Grotesque Display", "purpose": "Hero name display voice." },
-      "project-title": { "displayName": "Bodoni Moda Editorial Italic", "purpose": "Project names, modal heading, and fact lead." },
-      "pixel-heading": { "displayName": "Silkscreen Section Tag", "purpose": "Section headers, logo pills, keycaps, and minimap tags." },
-      "body": { "displayName": "Bricolage Grotesque Body", "purpose": "Bios, taglines, technical summaries, buttons, and tech facts." }
+      "display": { "displayName": "Geist Display", "purpose": "Hero name and project titles." },
+      "pixel-heading": { "displayName": "Silkscreen Section Tag", "purpose": "Section headers, logo pills, fact label, keycaps, and minimap tags." },
+      "body": { "displayName": "Geist Body", "purpose": "Bios, taglines, technical summaries, buttons, and tech facts." },
+      "mono": { "displayName": "Geist Mono Telemetry", "purpose": "Modal route telemetry and footer email copy." }
     },
     "shadows": [
       { "name": "card-pixel-relief", "value": "3px 3px 0 #dce6fe", "purpose": "Quiet stepped ink relief on white cards and panels." },
@@ -57,7 +57,7 @@
       "refersTo": "button-primary",
       "description": "Live deployment and active primary actions in deep Prussian ink.",
       "html": "<a href=\"#\" class=\"ds-btn-primary\">Live</a>",
-      "css": ".ds-btn-primary { font-family: \"Bricolage Grotesque\", sans-serif; font-weight: 600; background: #0a2463; color: #ffffff; border: 1px solid #0a2463; padding: 4px 12px; box-shadow: 2px 2px 0 #b3c9fa; transition: background-color 130ms, transform 130ms; } .ds-btn-primary:hover { background: #1649c4; border-color: #1649c4; } .ds-btn-primary:focus-visible { outline: 2px solid #1649c4; outline-offset: 2px; } .ds-btn-primary:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #c2d4fd; }"
+      "css": ".ds-btn-primary { font-family: \"Geist\", sans-serif; font-weight: 600; background: #0a2463; color: #ffffff; border: 1px solid #0a2463; padding: 4px 12px; box-shadow: 2px 2px 0 #b3c9fa; transition: background-color 130ms, transform 130ms; } .ds-btn-primary:hover { background: #1649c4; border-color: #1649c4; } .ds-btn-primary:focus-visible { outline: 2px solid #1649c4; outline-offset: 2px; } .ds-btn-primary:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #c2d4fd; }"
     },
     {
       "name": "Secondary Pixel Button",
@@ -65,7 +65,7 @@
       "refersTo": "button-secondary",
       "description": "Hero social links, source code links, and architecture modal trigger.",
       "html": "<button type=\"button\" class=\"ds-btn-secondary\">Architecture</button>",
-      "css": ".ds-btn-secondary { font-family: \"Bricolage Grotesque\", sans-serif; font-weight: 500; background: #f4f7ff; color: #0a2463; border: 1px solid #96b4f9; padding: 4px 10px; box-shadow: 2px 2px 0 #dce6fe; transition: all 130ms; } .ds-btn-secondary:hover { background: #0a2463; color: #ffffff; border-color: #0a2463; } .ds-btn-secondary:focus-visible { outline: 2px solid #1649c4; outline-offset: 2px; } .ds-btn-secondary:active { transform: translate(1px, 1px); }"
+      "css": ".ds-btn-secondary { font-family: \"Geist\", sans-serif; font-weight: 500; background: #f4f7ff; color: #0a2463; border: 1px solid #96b4f9; padding: 4px 10px; box-shadow: 2px 2px 0 #dce6fe; transition: all 130ms; } .ds-btn-secondary:hover { background: #0a2463; color: #ffffff; border-color: #0a2463; } .ds-btn-secondary:focus-visible { outline: 2px solid #1649c4; outline-offset: 2px; } .ds-btn-secondary:active { transform: translate(1px, 1px); }"
     },
     {
       "name": "Project Card",

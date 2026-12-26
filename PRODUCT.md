@@ -28,7 +28,7 @@ Combines interactive per-stage architecture inspection (`Waiting → Processing 
 - Social & contact links: GitHub (`Raj-Debug`), LeetCode (`caughtandbowled`), Mail (`rajkaransinghpc@gmail.com`) (`confirmed`).
 - Stack categories: Languages (`JavaScript`, `C++`, `Python`, `Lua`, `SQL`), Backend & Data (`Node.js`, `Express`, `PostgreSQL`, `Redis`, `MongoDB`, `Docker`), AI (`LLMs`, `RAG`, `Pydantic`, `pgvector`), Frontend (`React`, `Vite`, `Tailwind CSS`) (`confirmed`).
 - Twenty headingless tech facts displayed cleanly without date/tag badges (`confirmed`).
-- Ground polarity & visual world (`crisp white background with royal ink-blue ink & pixel art, stepped pixel frames, Bayer dithering, expressive Bricolage Grotesque + Bodoni Moda italic + Silkscreen pixel tag typography`) confirmed by user answers (`confirmed`).
+- Ground polarity & visual world (`crisp white background with royal ink-blue ink & pixel art, stepped pixel frames, Bayer dithering, subtle Silkscreen bitmap tags with crisp Geist sans + Geist Mono typography, and matching ink-blue/white pixel avatar`) confirmed by user answers (`confirmed`).
 
 ## Brand Commitments
 

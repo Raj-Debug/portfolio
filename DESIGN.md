@@ -15,61 +15,61 @@ colors:
   ink-shadow: "#dce6fe"
 typography:
   display:
-    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2rem"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.875rem"
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.025em"
   display-sm:
-    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.025em"
   project-title:
-    fontFamily: "Bodoni Moda, Georgia, Cambria, serif"
-    fontSize: "1.875rem"
-    fontWeight: 600
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.02em"
   project-title-sm:
-    fontFamily: "Bodoni Moda, Georgia, Cambria, serif"
-    fontSize: "1.625rem"
-    fontWeight: 600
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.02em"
-  fact-lead:
-    fontFamily: "Bodoni Moda, Georgia, Cambria, serif"
-    fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1
-    letterSpacing: "0em"
   pixel-heading:
     fontFamily: "Silkscreen, ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.875rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "0.05em"
+  pixel-sublabel:
+    fontFamily: "Silkscreen, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "0.05em"
   body:
-    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
   body-sm:
-    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
   mono:
-    fontFamily: "ui-monospace, Cascadia Mono, SFMono-Regular, Menlo, Consolas, monospace"
+    fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0em"
   caption:
-    fontFamily: "ui-monospace, Cascadia Mono, SFMono-Regular, Menlo, Consolas, monospace"
+    fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     fontSize: "0.6875rem"
     fontWeight: 500
     lineHeight: 1.35
@@ -141,13 +141,13 @@ Palette contrast derives strictly from royal ink concentrations on bright paper 
 **The Single-Pigment Hierarchy Rule.** Secondary metadata and muted captions must use desaturated ink tints (`#284387`, `#3d589c`, `#c7d6fa`), never neutral gray hex codes (`#737373`, `#a3a3a3`).
 
 ## Typography
-**Display / Serif Italic / Pixel Tag Fonts:** `Bricolage Grotesque` carries the hero name, buttons, stack categories, and body copy with crisp geometric character; `Bodoni Moda` (600 italic) brings crisp fountain-pen contrast to project names (`Harbor`, `BitFight`, `DropLink`), the modal title, and `"here's a fun tech fact"`; `Silkscreen` handles compact `10px–14px` bitmap section headers (`PROJECTS`, `STACK`), logo category badges (`REDIS QUEUE`, `1V1 ARENA`, `P2P WEBRTC`), keyboard caps, and minimap tags cleanly; system monospace handles modal route telemetry strings.
+**Sans / Pixel Tag / Mono Fonts:** `Geist` carries the hero name, project names (`Harbor`, `BitFight`, `DropLink`), buttons, stack categories, and readable body prose; `Silkscreen` handles compact bitmap section headers (`PROJECTS`, `STACK`), logo pills (`REDIS QUEUE`, `1V1 ARENA`, `P2P WEBRTC`), the fact label (`here's a fun tech fact`), modal section markers, keyboard caps, and minimap tags; `Geist Mono` handles modal telemetry routes and footer email copy.
 
 ### Hierarchy
-- **Hero Name** (`Bricolage Grotesque`, `700`, `24px` mobile / `32px` desktop, line-height `1`, tracking `-0.03em`): Distinct ink-trap focal identity next to the pixel-framed portrait.
-- **Project Titles & Fact Lead** (`Bodoni Moda` italic, `600`, `26px–30px` project / `18px` fact lead, line-height `1`, tracking `-0.02em`): Classy editorial italic ink strokes separating built systems from body text.
-- **Pixel Section Titles & Badges** (`Silkscreen`, `400–700`, `10px` badges / `14px` headers): Crisp bitmap tags anchoring pixel structure without sacrificing body readability.
-- **Body & Fact Prose** (`Bricolage Grotesque`, `400`, `14px–16px`, line-height `1.6`, measure `max-w-[68ch]`): Warm, legible scanability across taglines, technical highlights, and everyday tech facts.
+- **Hero Name** (`Geist`, `700`, `24px` mobile / `30px` desktop, line-height `1`, tracking `-0.025em`): Razor-clean technical focal identity next to the themed pixel portrait.
+- **Project & Modal Titles** (`Geist`, `700`, `20px` mobile / `24px` desktop, line-height `1`, tracking `-0.02em`): Legible crisp titles with zero decorative serif clash.
+- **Pixel Section Titles & Tags** (`Silkscreen`, `400–700`, `10px–14px`): Crisp bitmap structural markers tying UI headings and micro-badges directly to the pixel bands.
+- **Body & Fact Prose** (`Geist`, `400`, `14px–16px`, line-height `1.6`, measure `max-w-[68ch]`): Effortless scanability across card descriptions, engineering decisions, and everyday tech facts.
 
 ## Layout
 A single centered `max-w-[780px]` print sheet flanked by optional `sm:border-x` ink hairlines and outer margin pixel register marks (`lg:block`), dividing cleanly into four vertical bands plus utility footer: Hero (`pt-15 pb-10 sm:pt-[72px] sm:pb-11`), Projects (`pt-9 pb-10`), Stack ledger (`pt-9 pb-10`), Fun Tech Fact (`pt-9 pb-10`), and Footer (`pt-5 pb-14`).
@@ -166,7 +166,7 @@ Elevation uses crisp stepped pixel ink-wash relief (`#dce6fe`) and flat border w
 All cards, buttons, tech badges, portrait frames, modal plates, blueprint nodes, and scrollbar thumbs use crisp `0px` square pixel geometry with integer `shapeRendering="crispEdges"` SVG pixels (`PixelBand` `5px` Bayer matrix squares, `PixelCornerCluster` `3px` staircase).
 
 ## Components
-- **Primary Button (`Live` / `Live Demo`):** Sharp `0px` pixel frame, `#0a2463` Prussian ink fill with `#ffffff` `Bricolage Grotesque` text, `2px 2px 0 #b3c9fa` pixel relief, brightening to `#1649c4` on hover and compressing `1px` on pointer-down.
+- **Primary Button (`Live` / `Live Demo`):** Sharp `0px` pixel frame, `#0a2463` Prussian ink fill with `#ffffff` `Geist` text, `2px 2px 0 #b3c9fa` pixel relief, brightening to `#1649c4` on hover and compressing `1px` on pointer-down.
 - **Secondary Button (`GitHub`, `Architecture`, Hero Links):** Crisp `1px solid #96b4f9` border on `#ffffff` or `#f4f7ff` wash with `#0a2463` text (`px-2.5 py-1` / `px-3 py-1`), filling to `#0a2463` + white text or `#eef4ff` on hover.
 - **Tech Chip & Filter Toggle:** Compact pixel tile (`border-[#c7d6fa] bg-[#f4f7ff] text-[#0a2463]`) with unified `14px` monochrome vector SVGs (`text-current`); clicking toggles active `#0a2463` white-text inversion simultaneously across Projects and Stack, with `Silkscreen` hover tooltips (`#0a2463`).
 - **Project Logo Thumbnail:** Unadorned `#f4f7ff` plate (`aspect-[16/10]`, `border-[#c7d6fa]`) displaying the colorized square glyph beside bold `#0a2463` wordmark and clean `Silkscreen` category tag—strictly free of background patterns, corner brackets, or extra marks.

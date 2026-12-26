@@ -191,7 +191,7 @@ export default function App() {
             <div className="min-w-0 flex-1">
               <h1
                 id="hero-name"
-                className="text-2xl font-bold leading-none tracking-[-0.03em] text-[#0A2463] sm:text-[32px]"
+                className="text-2xl font-bold leading-none tracking-[-0.025em] text-[#0A2463] sm:text-[30px]"
               >
                 {PROFILE.name}
               </h1>
@@ -295,7 +295,7 @@ export default function App() {
 
                     <div className="flex flex-col justify-between gap-3 md:col-span-7">
                       <div>
-                        <h3 className="font-serif-ink text-[26px] font-semibold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-[30px]">
+                        <h3 className="text-xl font-bold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-2xl">
                           {project.name}
                         </h3>
 
@@ -451,7 +451,7 @@ export default function App() {
           <div className="pixel-card relative overflow-hidden border border-[#B5C9F7] bg-[#F6F9FF] p-5 sm:p-6">
             <PixelCornerCluster />
 
-            <span className="font-serif-ink relative z-10 text-lg font-semibold leading-none text-[#1649C4]">
+            <span className="font-pixel-tag relative z-10 text-xs font-bold tracking-wider text-[#1649C4]">
               here&apos;s a fun tech fact
             </span>
 
