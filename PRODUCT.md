@@ -28,7 +28,7 @@ Combines interactive per-stage architecture inspection (`Waiting → Processing 
 - Social & contact links: GitHub (`Raj-Debug`), LeetCode (`caughtandbowled`), Mail (`rajkaransinghpc@gmail.com`) (`confirmed`).
 - Stack categories: Languages (`JavaScript`, `C++`, `Python`, `Lua`, `SQL`), Backend & Data (`Node.js`, `Express`, `PostgreSQL`, `Redis`, `MongoDB`, `Docker`), AI (`LLMs`, `RAG`, `Pydantic`, `pgvector`), Frontend (`React`, `Vite`, `Tailwind CSS`) (`confirmed`).
 - Twenty headingless tech facts displayed cleanly without date/tag badges (`confirmed`).
-- Ground polarity & visual world (`crisp white background with royal ink-blue ink & pixel art, stepped pixel frames, Bayer dithering, subtle Silkscreen bitmap tags, Geist sans + Geist Mono typography, italic Instrument Serif accents on project titles & fact lead, and matching periwinkle ink-blue/white pixel avatar`) confirmed by user answers (`confirmed`).
+- Ground polarity & visual world (`crisp white background with royal ink-blue ink & pixel art, stepped pixel frames, Bayer dithering, subtle Silkscreen bitmap tags, Geist sans + Geist Mono typography, italic Instrument Serif accents on project titles & fact lead, and matching font ink-blue/white pixel avatar`) confirmed by user answers (`confirmed`).
 
 ## Brand Commitments
 
@@ -38,7 +38,7 @@ Combines interactive per-stage architecture inspection (`Waiting → Processing 
 
 ## Evidence on Hand
 
-- `public/avatar.jpg`: Colorized pixel-art portrait against dark night sky (`confirmed`).
+- `public/avatar.jpg`: Colorized pixel-art portrait with font ink-blue jacket against white mountain sky (`confirmed`).
 - `src/data/portfolio.ts`: Verified project descriptions, architecture stages, stack categories, social URLs, and 20 `TECH_FACTS` entries (`confirmed`).
 - `src/components/ProjectLogo.tsx`, `src/components/ProjectBlueprint.tsx`, `src/components/TechIcon.tsx`: Custom inline SVG project emblems, stage architecture diagrams, and monochrome tech marks (`confirmed`).
 
