@@ -15,45 +15,69 @@ colors:
   ink-shadow: "#dce6fe"
 typography:
   display:
-    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.875rem"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2rem"
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: "-0.025em"
-  heading:
-    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    letterSpacing: "-0.03em"
+  display-sm:
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  project-title:
+    fontFamily: "Bodoni Moda, Georgia, Cambria, serif"
+    fontSize: "1.875rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  project-title-sm:
+    fontFamily: "Bodoni Moda, Georgia, Cambria, serif"
+    fontSize: "1.625rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+  fact-lead:
+    fontFamily: "Bodoni Moda, Georgia, Cambria, serif"
     fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "0em"
+  pixel-heading:
+    fontFamily: "Silkscreen, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.875rem"
     fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "-0.015em"
+    letterSpacing: "0.05em"
   body:
-    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
   body-sm:
-    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Bricolage Grotesque, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
   mono:
-    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontFamily: "ui-monospace, Cascadia Mono, SFMono-Regular, Menlo, Consolas, monospace"
     fontSize: "0.75rem"
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: "0em"
   caption:
-    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontFamily: "ui-monospace, Cascadia Mono, SFMono-Regular, Menlo, Consolas, monospace"
     fontSize: "0.6875rem"
     fontWeight: 500
     lineHeight: 1.35
     letterSpacing: "0em"
   micro:
-    fontFamily: "JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontFamily: "Silkscreen, ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.625rem"
-    fontWeight: 600
+    fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "0.05em"
 rounded:
@@ -117,13 +141,13 @@ Palette contrast derives strictly from royal ink concentrations on bright paper 
 **The Single-Pigment Hierarchy Rule.** Secondary metadata and muted captions must use desaturated ink tints (`#284387`, `#3d589c`, `#c7d6fa`), never neutral gray hex codes (`#737373`, `#a3a3a3`).
 
 ## Typography
-**Display / Body / Mono Fonts:** `Hanken Grotesk` handles display names, section titles, project titles, action buttons, stack labels, and readable body prose (`-0.02em` to `-0.025em` display tracking); `JetBrains Mono` handles technical category badges (`REDIS QUEUE`, `1V1 ARENA`, `P2P WEBRTC`), keyboard caps, protocol routes, Redis keys, footer email copy, and pipeline telemetry.
+**Display / Serif Italic / Pixel Tag Fonts:** `Bricolage Grotesque` carries the hero name, buttons, stack categories, and body copy with crisp geometric character; `Bodoni Moda` (600 italic) brings crisp fountain-pen contrast to project names (`Harbor`, `BitFight`, `DropLink`), the modal title, and `"here's a fun tech fact"`; `Silkscreen` handles compact `10px–14px` bitmap section headers (`PROJECTS`, `STACK`), logo category badges (`REDIS QUEUE`, `1V1 ARENA`, `P2P WEBRTC`), keyboard caps, and minimap tags cleanly; system monospace handles modal route telemetry strings.
 
 ### Hierarchy
-- **Hero Name** (`Hanken Grotesk`, `700`, `24px` mobile / `30px` desktop, line-height `1`, tracking `-0.025em`): Clean crisp geometric focal identity next to the pixel-framed portrait.
-- **Section Heading & Project Title** (`Hanken Grotesk`, `700`, `18px` section / `20px–24px` project, line-height `1`–`1.2`, tracking `-0.015em` to `-0.02em`): Immediate legibility across card rows and ledger titles.
-- **Body & Fact Prose** (`Hanken Grotesk`, `400`, `14px–16px`, line-height `1.6`, measure `max-w-[68ch]`): Effortless scanability inside cards, modal copy, and everyday tech facts.
-- **Pipeline Routes, Keys & Micro-Badges** (`JetBrains Mono`, `400–600`, `10px–12px`): Sharp technical contrast on badge tags, tooltips, modal telemetry, and copy-email bar.
+- **Hero Name** (`Bricolage Grotesque`, `700`, `24px` mobile / `32px` desktop, line-height `1`, tracking `-0.03em`): Distinct ink-trap focal identity next to the pixel-framed portrait.
+- **Project Titles & Fact Lead** (`Bodoni Moda` italic, `600`, `26px–30px` project / `18px` fact lead, line-height `1`, tracking `-0.02em`): Classy editorial italic ink strokes separating built systems from body text.
+- **Pixel Section Titles & Badges** (`Silkscreen`, `400–700`, `10px` badges / `14px` headers): Crisp bitmap tags anchoring pixel structure without sacrificing body readability.
+- **Body & Fact Prose** (`Bricolage Grotesque`, `400`, `14px–16px`, line-height `1.6`, measure `max-w-[68ch]`): Warm, legible scanability across taglines, technical highlights, and everyday tech facts.
 
 ## Layout
 A single centered `max-w-[780px]` print sheet flanked by optional `sm:border-x` ink hairlines and outer margin pixel register marks (`lg:block`), dividing cleanly into four vertical bands plus utility footer: Hero (`pt-15 pb-10 sm:pt-[72px] sm:pb-11`), Projects (`pt-9 pb-10`), Stack ledger (`pt-9 pb-10`), Fun Tech Fact (`pt-9 pb-10`), and Footer (`pt-5 pb-14`).
@@ -142,12 +166,12 @@ Elevation uses crisp stepped pixel ink-wash relief (`#dce6fe`) and flat border w
 All cards, buttons, tech badges, portrait frames, modal plates, blueprint nodes, and scrollbar thumbs use crisp `0px` square pixel geometry with integer `shapeRendering="crispEdges"` SVG pixels (`PixelBand` `5px` Bayer matrix squares, `PixelCornerCluster` `3px` staircase).
 
 ## Components
-- **Primary Button (`Live` / `Live Demo`):** Sharp `0px` pixel frame, `#0a2463` Prussian ink fill with `#ffffff` `Hanken Grotesk` text, `2px 2px 0 #b3c9fa` pixel relief, brightening to `#1649c4` on hover and compressing `1px` on pointer-down.
+- **Primary Button (`Live` / `Live Demo`):** Sharp `0px` pixel frame, `#0a2463` Prussian ink fill with `#ffffff` `Bricolage Grotesque` text, `2px 2px 0 #b3c9fa` pixel relief, brightening to `#1649c4` on hover and compressing `1px` on pointer-down.
 - **Secondary Button (`GitHub`, `Architecture`, Hero Links):** Crisp `1px solid #96b4f9` border on `#ffffff` or `#f4f7ff` wash with `#0a2463` text (`px-2.5 py-1` / `px-3 py-1`), filling to `#0a2463` + white text or `#eef4ff` on hover.
-- **Tech Chip & Filter Toggle:** Compact pixel tile (`border-[#c7d6fa] bg-[#f4f7ff] text-[#0a2463]`) with unified `14px` monochrome vector SVGs (`text-current`); clicking toggles active `#0a2463` white-text inversion simultaneously across Projects and Stack, with `JetBrains Mono` hover tooltips (`#0a2463`).
-- **Project Logo Thumbnail:** Unadorned `#f4f7ff` plate (`aspect-[16/10]`, `border-[#c7d6fa]`) displaying the colorized square glyph beside bold `#0a2463` wordmark and clean category tag—strictly free of background patterns, corner brackets, or extra marks.
+- **Tech Chip & Filter Toggle:** Compact pixel tile (`border-[#c7d6fa] bg-[#f4f7ff] text-[#0a2463]`) with unified `14px` monochrome vector SVGs (`text-current`); clicking toggles active `#0a2463` white-text inversion simultaneously across Projects and Stack, with `Silkscreen` hover tooltips (`#0a2463`).
+- **Project Logo Thumbnail:** Unadorned `#f4f7ff` plate (`aspect-[16/10]`, `border-[#c7d6fa]`) displaying the colorized square glyph beside bold `#0a2463` wordmark and clean `Silkscreen` category tag—strictly free of background patterns, corner brackets, or extra marks.
 - **Cyanotype Architecture Modal:** `#ffffff` `2px solid #0a2463` dialog with sticky `.modal-header-frosted` chrome, `16px` cyanotype dotted `#f4f7ff` diagram canvas (`ProjectBlueprint`), animated cobalt dashed packet traces (`.flow-trace-active`), keyboard arrow stage stepper (`waiting` / `processing` / `delayed` / `dead`), and automatic focus restoration on close.
-- **Scroll Wayfinder (`ScrollMinimap`):** Left-margin vertical ink rail (`#d1dffe`) with `14` proximity-weighted pixel ticks sharpening to `2px` `#0a2463` on the current section, revealing `JetBrains Mono` labels on hover/focus.
+- **Scroll Wayfinder (`ScrollMinimap`):** Left-margin vertical ink rail (`#d1dffe`) with `14` proximity-weighted pixel ticks sharpening to `2px` `#0a2463` on the current section, revealing `Silkscreen` labels on hover/focus.
 
 ## Do's and Don'ts
 ### Do:

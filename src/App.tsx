@@ -191,7 +191,7 @@ export default function App() {
             <div className="min-w-0 flex-1">
               <h1
                 id="hero-name"
-                className="text-2xl font-bold leading-none tracking-[-0.025em] text-[#0A2463] sm:text-[30px]"
+                className="text-2xl font-bold leading-none tracking-[-0.03em] text-[#0A2463] sm:text-[32px]"
               >
                 {PROFILE.name}
               </h1>
@@ -249,7 +249,7 @@ export default function App() {
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <h2
               id="projects-heading"
-              className="text-lg font-bold tracking-[-0.015em] text-[#0A2463]"
+              className="font-pixel-tag text-sm font-bold tracking-wider text-[#0A2463]"
             >
               Projects
             </h2>
@@ -295,7 +295,7 @@ export default function App() {
 
                     <div className="flex flex-col justify-between gap-3 md:col-span-7">
                       <div>
-                        <h3 className="text-xl font-bold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-2xl">
+                        <h3 className="font-serif-ink text-[26px] font-semibold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-[30px]">
                           {project.name}
                         </h3>
 
@@ -324,7 +324,7 @@ export default function App() {
                               </button>
                               <span
                                 aria-hidden="true"
-                                className="font-mono-tech pointer-events-none absolute -top-7 left-1/2 z-20 -translate-x-1/2 border border-[#0A2463] bg-[#0A2463] px-1.5 py-0.5 text-[10px] leading-none whitespace-nowrap text-white opacity-0 shadow-[2px_2px_0_#C7D6FA] transition-opacity duration-150 group-hover/tech:opacity-100 group-focus-within/tech:opacity-100"
+                                className="font-pixel-tag pointer-events-none absolute -top-7 left-1/2 z-20 -translate-x-1/2 border border-[#0A2463] bg-[#0A2463] px-1.5 py-0.5 text-[10px] leading-none whitespace-nowrap text-white opacity-0 shadow-[2px_2px_0_#C7D6FA] transition-opacity duration-150 group-hover/tech:opacity-100 group-focus-within/tech:opacity-100"
                               >
                                 {tech}
                               </span>
@@ -381,7 +381,7 @@ export default function App() {
           <div className="mb-5 flex flex-wrap items-center gap-3">
             <h2
               id="stack-heading"
-              className="text-lg font-bold tracking-[-0.015em] text-[#0A2463]"
+              className="font-pixel-tag text-sm font-bold tracking-wider text-[#0A2463]"
             >
               Stack
             </h2>
@@ -451,7 +451,7 @@ export default function App() {
           <div className="pixel-card relative overflow-hidden border border-[#B5C9F7] bg-[#F6F9FF] p-5 sm:p-6">
             <PixelCornerCluster />
 
-            <span className="relative z-10 text-sm italic font-semibold leading-none text-[#1649C4]">
+            <span className="font-serif-ink relative z-10 text-lg font-semibold leading-none text-[#1649C4]">
               here&apos;s a fun tech fact
             </span>
 
@@ -480,7 +480,7 @@ export default function App() {
                 <Copy className="h-3.5 w-3.5 text-[#1649C4]" aria-hidden="true" />
               )}
               <span>{copiedEmail ? "Copied rajkaransinghpc@gmail.com" : PROFILE.email}</span>
-              <kbd className="font-mono-tech hidden border border-[#B5C9F7] bg-[#F4F7FF] px-1.5 py-0.5 text-[10px] text-[#1649C4] sm:inline">
+              <kbd className="font-pixel-tag hidden border border-[#B5C9F7] bg-[#F4F7FF] px-1.5 py-0.5 text-[10px] text-[#1649C4] sm:inline">
                 C
               </kbd>
             </button>
@@ -490,10 +490,10 @@ export default function App() {
               onClick={scrollToTop}
               className="btn-pixel font-mono-tech inline-flex items-center gap-1.5 border border-transparent px-1.5 py-1 text-xs text-[#284387] hover:border-[#B5C9F7] hover:bg-[#F4F7FF] hover:text-[#0A2463]"
             >
-              <kbd className="font-mono-tech hidden border border-[#B5C9F7] bg-[#F4F7FF] px-1.5 py-0.5 text-[10px] text-[#1649C4] sm:inline">
+              <kbd className="font-pixel-tag hidden border border-[#B5C9F7] bg-[#F4F7FF] px-1.5 py-0.5 text-[10px] text-[#1649C4] sm:inline">
                 T
               </kbd>
-              <span className="text-xs font-semibold">Top</span>
+              <span className="font-pixel-tag text-xs font-bold">Top</span>
               <ArrowUp className="h-3.5 w-3.5 text-[#1649C4]" aria-hidden="true" />
             </button>
           </div>

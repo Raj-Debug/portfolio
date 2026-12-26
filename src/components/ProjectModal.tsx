@@ -72,7 +72,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <div className="min-w-0">
               <h2
                 id="project-modal-title"
-                className="text-xl font-bold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-2xl"
+                className="font-serif-ink text-[26px] font-semibold leading-none tracking-[-0.02em] text-[#0A2463] sm:text-[30px]"
               >
                 {project.name}
               </h2>
@@ -103,7 +103,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           {/* Interactive Flow Stepper */}
           <div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-[#0A2463]">
+              <span className="font-pixel-tag flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#0A2463]">
                 <Layers className="h-3.5 w-3.5 text-[#1649C4]" aria-hidden="true" />
                 System Pipeline
               </span>
@@ -155,7 +155,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Engineering Highlights */}
           <div>
-            <h3 className="text-xs font-semibold text-[#0A2463]">Key Decisions</h3>
+            <h3 className="font-pixel-tag text-xs font-bold tracking-wider text-[#0A2463]">Key Decisions</h3>
             <ul className="mt-2 space-y-2 border-l-2 border-[#1649C4] pl-3.5">
               {project.highlights.map((item) => (
                 <li key={item} className="text-xs leading-relaxed text-[#284387] sm:text-sm">
