@@ -27,17 +27,29 @@ typography:
     lineHeight: 1
     letterSpacing: "-0.025em"
   project-title:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 700
+    fontFamily: '"Instrument Serif", Georgia, Cambria, serif'
+    fontSize: "1.875rem"
+    fontWeight: 400
     lineHeight: 1
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.015em"
   project-title-sm:
-    fontFamily: "Geist, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 700
+    fontFamily: '"Instrument Serif", Georgia, Cambria, serif'
+    fontSize: "1.75rem"
+    fontWeight: 400
     lineHeight: 1
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.015em"
+  modal-title-sm:
+    fontFamily: '"Instrument Serif", Georgia, Cambria, serif'
+    fontSize: "1.625rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.015em"
+  fact-lead:
+    fontFamily: '"Instrument Serif", Georgia, Cambria, serif'
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "0em"
   pixel-heading:
     fontFamily: "Silkscreen, ui-monospace, SFMono-Regular, monospace"
     fontSize: "0.875rem"
@@ -141,11 +153,12 @@ Palette contrast derives strictly from royal ink concentrations on bright paper 
 **The Single-Pigment Hierarchy Rule.** Secondary metadata and muted captions must use desaturated ink tints (`#284387`, `#3d589c`, `#c7d6fa`), never neutral gray hex codes (`#737373`, `#a3a3a3`).
 
 ## Typography
-**Sans / Pixel Tag / Mono Fonts:** `Geist` carries the hero name, project names (`Harbor`, `BitFight`, `DropLink`), buttons, stack categories, and readable body prose; `Silkscreen` handles compact bitmap section headers (`PROJECTS`, `STACK`), logo pills (`REDIS QUEUE`, `1V1 ARENA`, `P2P WEBRTC`), the fact label (`here's a fun tech fact`), modal section markers, keyboard caps, and minimap tags; `Geist Mono` handles modal telemetry routes and footer email copy.
+**Editorial Serif Italic / Clean Sans / Pixel Tag Fonts:** `Instrument Serif` (`italic`) styles project names (`Harbor`, `BitFight`, `DropLink`), the `ProjectModal` title, and the fact lead (`here's a fun tech fact`); `Geist` keeps the hero name (`Raj Karan Singh`), buttons, stack categories, and body prose razor-legible; `Silkscreen` handles compact bitmap section headers (`PROJECTS`, `STACK`), logo pills (`REDIS QUEUE`, `1V1 ARENA`, `P2P WEBRTC`), modal section markers, keyboard caps, and minimap tags; `Geist Mono` handles modal telemetry routes and footer email copy.
 
 ### Hierarchy
-- **Hero Name** (`Geist`, `700`, `24px` mobile / `30px` desktop, line-height `1`, tracking `-0.025em`): Razor-clean technical focal identity next to the themed pixel portrait.
-- **Project & Modal Titles** (`Geist`, `700`, `20px` mobile / `24px` desktop, line-height `1`, tracking `-0.02em`): Legible crisp titles with zero decorative serif clash.
+- **Hero Name** (`Geist`, `700`, `24px` mobile / `30px` desktop, line-height `1`, tracking `-0.025em`): Clean, bold technical identity next to the pixel portrait.
+- **Project & Modal Titles** (`Instrument Serif`, `italic`, `400`, `28px` mobile / `30px` desktop on cards; `26px` mobile / `30px` desktop in modal, line-height `1`, tracking `-0.015em`): Editorial italic ink-blue emphasis without sacrificing clarity.
+- **Fun Fact Lead** (`Instrument Serif`, `italic`, `400`, `20px`, line-height `1`): Soft editorial phrasing (`here's a fun tech fact`) paired cleanly beside crisp `Geist` fact prose.
 - **Pixel Section Titles & Tags** (`Silkscreen`, `400–700`, `10px–14px`): Crisp bitmap structural markers tying UI headings and micro-badges directly to the pixel bands.
 - **Body & Fact Prose** (`Geist`, `400`, `14px–16px`, line-height `1.6`, measure `max-w-[68ch]`): Effortless scanability across card descriptions, engineering decisions, and everyday tech facts.
 

@@ -30,9 +30,10 @@
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Geist Display", "purpose": "Hero name and project titles." },
-      "pixel-heading": { "displayName": "Silkscreen Section Tag", "purpose": "Section headers, logo pills, fact label, keycaps, and minimap tags." },
-      "body": { "displayName": "Geist Body", "purpose": "Bios, taglines, technical summaries, buttons, and tech facts." },
+      "display": { "displayName": "Geist Display", "purpose": "Hero name (Raj Karan Singh)." },
+      "project-title": { "displayName": "Instrument Serif Italic", "purpose": "Project card names (Harbor, BitFight, DropLink), modal project heading, and \"here's a fun tech fact\" lead." },
+      "pixel-heading": { "displayName": "Silkscreen Section Tag", "purpose": "Section headers (PROJECTS, STACK), logo pills, keycaps, and minimap tags." },
+      "body": { "displayName": "Geist Body", "purpose": "Bios, taglines, technical summaries, buttons, stack labels, and tech facts." },
       "mono": { "displayName": "Geist Mono Telemetry", "purpose": "Modal route telemetry and footer email copy." }
     },
     "shadows": [

@@ -67,6 +67,10 @@ p {
   text-wrap: pretty;
 }
 
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, Cambria, serif;
+}
+
 .font-pixel-tag {
   font-family: "Silkscreen", ui-monospace, SFMono-Regular, monospace;
 }
