@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T14:32:00+05:30",
+  "title": "Design System: Ink Blue & White Pixel Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper-canvas": {
+        "role": "neutral",
+        "displayName": "Cotton Paper",
+        "canonical": "#fafcff",
+        "tonalRamp": ["#0a2463", "#123482", "#1e48a3", "#3d589c", "#7492d9", "#b5c9f7", "#e8f0ff", "#fafcff"]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Pure Sheet",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#0a2463", "#16398c", "#2d55ad", "#5a7bc7", "#96b4f9", "#c7d6fa", "#f2f6ff", "#ffffff"]
+      },
+      "ink-primary": {
+        "role": "primary",
+        "displayName": "Prussian Ink",
+        "canonical": "#0a2463",
+        "tonalRamp": ["#041033", "#0a2463", "#123482", "#1f4aa8", "#436ec9", "#7ea1e8", "#c2d4fd", "#eef3ff"]
+      },
+      "ink-accent": {
+        "role": "secondary",
+        "displayName": "Cobalt Ink",
+        "canonical": "#1649c4",
+        "tonalRamp": ["#06194d", "#0e3087", "#1649c4", "#2c64e3", "#5c8bf2", "#96b4f9", "#d4e2fe", "#f4f7ff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Pixelify Sans Display", "purpose": "Hero name and project titles." },
+      "heading": { "displayName": "Pixelify Sans Heading", "purpose": "Section headers and stack category labels." },
+      "body": { "displayName": "Hanken Grotesk Body", "purpose": "Bios, taglines, technical summaries, and tech facts." },
+      "mono": { "displayName": "JetBrains Mono Telemetry", "purpose": "Routes, Redis keys, modal pipeline telemetry, and footer controls." }
+    },
+    "shadows": [
+      { "name": "card-pixel-relief", "value": "3px 3px 0 #dce6fe", "purpose": "Quiet stepped ink relief on white cards and panels." },
+      { "name": "control-pixel-relief", "value": "2px 2px 0 #dce6fe", "purpose": "Tactile pixel press elevation on buttons and chips." },
+      { "name": "modal-elevation", "value": "3px 3px 0 #96b4f9, 0 18px 48px rgba(6, 20, 54, 0.18)", "purpose": "Cyanotype dialog lift above blurred overlay." }
+    ],
+    "motion": [
+      { "name": "pixel-press", "value": "130ms cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Stepped active press feedback on buttons and chips." },
+      { "name": "flow-trace", "value": "1.2s linear infinite", "purpose": "Animated connector signal flow in active blueprint stage." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Ink Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Live deployment and active primary actions in deep Prussian ink.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Live</a>",
+      "css": ".ds-btn-primary { font-family: \"Pixelify Sans\", monospace; background: #0a2463; color: #ffffff; border: 1px solid #0a2463; padding: 4px 12px; box-shadow: 2px 2px 0 #b3c9fa; transition: background-color 130ms, transform 130ms; } .ds-btn-primary:hover { background: #1649c4; border-color: #1649c4; } .ds-btn-primary:focus-visible { outline: 2px solid #1649c4; outline-offset: 2px; } .ds-btn-primary:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #c2d4fd; }"
+    },
+    {
+      "name": "Secondary Pixel Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hero social links, source code links, and architecture modal trigger.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Architecture</button>",
+      "css": ".ds-btn-secondary { font-family: \"Pixelify Sans\", monospace; background: #f4f7ff; color: #0a2463; border: 1px solid #96b4f9; padding: 4px 10px; box-shadow: 2px 2px 0 #dce6fe; transition: all 130ms; } .ds-btn-secondary:hover { background: #0a2463; color: #ffffff; border-color: #0a2463; } .ds-btn-secondary:focus-visible { outline: 2px solid #1649c4; outline-offset: 2px; } .ds-btn-secondary:active { transform: translate(1px, 1px); }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card-project",
+      "description": "White paper container pairing unadorned logo plate with title, summary, stack filters, and actions.",
+      "html": "<article class=\"ds-card-project\">Harbor</article>",
+      "css": ".ds-card-project { background: #ffffff; color: #0a2463; border: 1px solid #b5c9f7; padding: 16px; box-shadow: 3px 3px 0 #dce6fe; } .ds-card-project:hover { border-color: #1649c4; box-shadow: 3px 3px 0 #c2d4fd; }"
+    },
+    {
+      "name": "Interactive Tech Filter Chip",
+      "kind": "chip",
+      "refersTo": "button-secondary",
+      "description": "Cross-filtering stack chip that inverts to Prussian ink when pressed.",
+      "html": "<button type=\"button\" aria-pressed=\"true\" class=\"ds-chip-active\">Redis</button>",
+      "css": ".ds-chip-active { background: #0a2463; color: #ffffff; border: 1px solid #0a2463; padding: 4px 10px; font-size: 12px; box-shadow: 2px 2px 0 #a6bff9; } .ds-chip-active:focus-visible { outline: 2px solid #1649c4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Cyanotype Stage Stepper",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Interactive pipeline step button inside the ProjectModal diagram inspector.",
+      "html": "<button type=\"button\" class=\"ds-stage-btn\">processing</button>",
+      "css": ".ds-stage-btn { font-family: \"JetBrains Mono\", monospace; background: #f4f7ff; color: #0a2463; border: 1px solid #b5c9f7; padding: 6px 10px; font-size: 12px; } .ds-stage-btn:hover { border-color: #1649c4; background: #e8f0ff; } .ds-stage-btn:focus-visible { outline: 2px solid #1649c4; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Fountain-Pen Risograph on Drafting Paper",
+    "overview": "The system treats the browser viewport like a single crisp cotton-paper print sheet (780px wide) centered over quiet margin paper, anchored at top and bottom by 5px Bayer ordered-dither ink canopies in royal cobalt. Instead of dark glassmorphism or soft rounded SaaS cards, structure comes from razor-sharp pixel borders, stepped ink register marks at section seams, and cyanotype blue-on-white architectural schematics inside the inspection modal.\n\nEvery visual accent traces back to ink density rather than decorative gradients: hover and active states intensify border contrast, fill recessed tiles in periwinkle wash, or invert active filters cleanly into white-on-deep-Prussian ink. Color outside ink blue and white appears solely inside /avatar.jpg and the small colorized project logo tiles (Harbor, BitFight, DropLink), leaving their surrounding thumbnail plates unadorned paper wash.",
+    "keyCharacteristics": [
+      "Pure white paper ground (#fafcff outer canvas, #ffffff central rail) paired exclusively with Prussian and cobalt ink-blue typography, borders, and pixel graphics.",
+      "Crisp 0px rectangular pixel geometry paired with deterministic 4x4 Bayer dithering at top and bottom edges.",
+      "Unified 1.4px-stroke SVG marks inheriting current ink color across resting, hover, and inverted active filter states."
+    ],
+    "rules": [
+      {
+        "name": "The Single-Pigment Hierarchy Rule",
+        "body": "Secondary metadata and muted captions must use desaturated ink tints (#284387, #3d589c, #c7d6fa), never neutral gray hex codes (#737373, #a3a3a3).",
+        "section": "colors"
+      },
+      {
+        "name": "The Rail Seam Crosshair Rule",
+        "body": "Every major horizontal section border carries 9x9 crisp pixel + ink marks (RailCrosshairs) pinned at left/right seams on sm+ viewports while staying hidden on single-column mobile (<640px).",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do preserve pure #ffffff / #f4f7ff unadorned plates behind the colorized Harbor, BitFight, and DropLink logo badges.",
+      "Do tint all secondary ink, borders, shadows, and scrollbars strictly from #0a2463 / #1649c4 ink hues and periwinkle paper washes.",
+      "Do keep Bayer ordered-dither PixelBand geometry locked with shapeRendering=\"crispEdges\" and slice aspect ratios so 5px pixels stay square across desktop and mobile.",
+      "Do disable entrance/flow animations and backdrop transparency gracefully inside prefers-reduced-motion and prefers-reduced-transparency queries."
+    ],
+    "donts": [
+      "Don't add date tags, eyebrow kickers, numbered 01/02/03 prefixes, background noise/grids behind project logos, or widgets on the right half of the Hero.",
+      "Don't introduce generic neutral grays or off-hue neon colors into borders, chips, or blueprint strokes.",
+      "Don't use blurred drop shadows or pill border-radii (rounded-full) on UI controls or cards."
+    ]
+  }
+}

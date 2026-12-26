@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #0a0a0a;
-  --bg-surface: #111111;
-  --bg-inset: #171717;
-  --border-hairline: #242424;
-  --border-strong: #3c3c3c;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a3a3a3;
-  --text-muted: #8e8e8e;
-  --accent-mono: #ffffff;
+  --bg-canvas: #fafcff;
+  --bg-surface: #ffffff;
+  --bg-wash: #f2f6ff;
+  --bg-inset: #e4edff;
+  --border-hairline: #c7d6fa;
+  --border-strong: #1649c4;
+  --text-primary: #0a2463;
+  --text-secondary: #284387;
+  --text-muted: #3d589c;
+  --accent-ink: #1649c4;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   font-family: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  scrollbar-color: #2e2e2e #0a0a0a;
+  caret-color: var(--accent-ink);
+  scrollbar-color: #96b3f7 #fafcff;
   scrollbar-width: thin;
 }
 
@@ -28,17 +30,16 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #fafcff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #282828;
-  border-radius: 4px;
-  border: 2px solid #0a0a0a;
+  background-color: #a9c2fb;
+  border: 2px solid #fafcff;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #404040;
+  background-color: #1649c4;
 }
 
 @media (pointer: fine) {
@@ -51,8 +52,9 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--bg-canvas);
+  color: var(--text-primary);
   overflow-x: clip;
-  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.14);
+  -webkit-tap-highlight-color: rgba(22, 73, 196, 0.14);
 }
 
 h1,
@@ -65,27 +67,12 @@ p {
   text-wrap: pretty;
 }
 
+.font-pixel {
+  font-family: "Pixelify Sans", ui-monospace, SFMono-Regular, monospace;
+}
+
 .font-mono-tech {
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-.font-serif-editorial {
-  font-family: "Instrument Serif", Georgia, Cambria, serif;
-}
-
-/* Subtle top architectural rail light */
-.hero-rail-sheen {
-  background-image: radial-gradient(
-    ellipse 85% 28% at 50% 0%,
-    rgba(255, 255, 255, 0.03),
-    transparent 70%
-  );
-  background-repeat: no-repeat;
-}
-
-/* Subtle satin background highlight on fun fact container */
-.fact-card-surface {
-  background: linear-gradient(180deg, #131313 0%, #0f0f0f 100%);
 }
 
 section[id] {
@@ -94,14 +81,51 @@ section[id] {
 
 @layer base {
   :where(a, button, input, [tabindex]):focus-visible {
-    outline: 2px solid var(--accent-mono);
+    outline: 2px solid var(--accent-ink);
     outline-offset: 2px;
   }
 }
 
-/* Clean blueprint plate inside architecture modal */
-.blueprint-grid {
-  background-color: #0d0d0d;
+/* Pixel print frame relief in soft ink periwinkle */
+.pixel-card {
+  box-shadow: 3px 3px 0 #dce6fe;
+}
+
+.pixel-card:hover {
+  box-shadow: 3px 3px 0 #c2d4fd;
+}
+
+.pixel-chip-shadow {
+  box-shadow: 2px 2px 0 #dce6fe;
+}
+
+/* Tactile pointer-down stepped pixel press */
+.btn-pixel {
+  transition-property: transform, color, border-color, background-color, box-shadow, opacity;
+  transition-duration: 130ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-pixel:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #c2d4fd;
+}
+
+/* Subtle top paper wash on centered architectural rail */
+.paper-rail-wash {
+  background-image: linear-gradient(
+    180deg,
+    rgba(22, 73, 196, 0.03) 0%,
+    rgba(255, 255, 255, 0) 220px
+  );
+  background-repeat: no-repeat;
+}
+
+/* Clean cyanotype wash inside interactive architecture modal only */
+.blueprint-plate {
+  background-color: #f4f7ff;
+  background-image: radial-gradient(rgba(22, 73, 196, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
 }
 
 /* Active stage signal flow trace in modal blueprint SVGs */
@@ -115,59 +139,25 @@ section[id] {
   animation: flow-dash 1.2s linear infinite;
 }
 
-/* Instant pointer-down compression for tactile physical response */
-.btn-tactile {
-  transition-property: transform, color, border-color, background-color, opacity;
-  transition-duration: 150ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn-tactile:active {
-  transform: scale(0.97);
-}
-
-/* Subtle top specular highlight on dark elevated surfaces */
-.card-specular {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
-}
-
-/* Single quiet entrance settle for Hero */
-@keyframes hero-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-arrive {
-  animation: hero-arrive 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Modal materialization (opacity + scale + blur) */
+/* Modal materialization */
 @keyframes modal-materialize {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.975);
-    filter: blur(4px);
+    transform: translateY(6px) scale(0.98);
   }
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
   }
 }
 
 .modal-materialize {
-  animation: modal-materialize 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modal-materialize 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .modal-header-frosted {
-  background-color: rgba(16, 16, 16, 0.84);
-  backdrop-filter: blur(18px) saturate(140%);
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px) saturate(140%);
 }
 
 .modal-scroll {
@@ -181,7 +171,7 @@ a {
 
 @media (prefers-reduced-transparency: reduce) {
   .modal-header-frosted {
-    background-color: #121212;
+    background-color: #ffffff;
     backdrop-filter: none;
   }
 }
@@ -192,12 +182,11 @@ a {
   }
 
   .modal-materialize,
-  .hero-arrive,
   .flow-trace-active {
     animation: none;
   }
 
-  .btn-tactile:active {
+  .btn-pixel:active {
     transform: none;
   }
 

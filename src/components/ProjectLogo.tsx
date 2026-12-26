@@ -7,9 +7,9 @@ interface ProjectLogoProps {
 }
 
 const SIZE_CLASSES = {
-  sm: "h-7 w-7 rounded-md",
-  md: "h-8 w-8 rounded-lg",
-  lg: "h-10 w-10 rounded-xl",
+  sm: "h-7 w-7",
+  md: "h-8 w-8",
+  lg: "h-10 w-10",
 };
 
 function HarborGlyph({ className = "h-[82%] w-[82%]" }: { className?: string }) {
@@ -115,7 +115,7 @@ export function ProjectLogo({ projectId, size = "md" }: ProjectLogoProps) {
   if (projectId === "harbor") {
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#1E3350] bg-[#0B1220] ${sizeClass}`}
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#0A2463] bg-[#0B1220] ${sizeClass}`}
         aria-hidden="true"
       >
         <HarborGlyph />
@@ -126,7 +126,7 @@ export function ProjectLogo({ projectId, size = "md" }: ProjectLogoProps) {
   if (projectId === "bitfight") {
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#342B1A] bg-[#090A0C] ${sizeClass}`}
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#0A2463] bg-[#090A0C] ${sizeClass}`}
         aria-hidden="true"
       >
         <BitFightGlyph />
@@ -136,7 +136,7 @@ export function ProjectLogo({ projectId, size = "md" }: ProjectLogoProps) {
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#315B9C]/75 bg-[#080C17] ${sizeClass}`}
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#0A2463] bg-[#080C17] ${sizeClass}`}
       aria-hidden="true"
     >
       <DropLinkGlyph />
@@ -149,12 +149,12 @@ export function ProjectLogoShowcase({ projectId }: { projectId: ProjectId }) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 select-none">
         <div className="flex items-center gap-3">
-          <div className="flex h-13 w-13 items-center justify-center rounded-xl border border-[#1E3A5F] bg-[#0B1324] transition-colors duration-200 group-hover:border-[#38BDF8]/55">
-            <HarborGlyph className="h-9 w-9" />
+          <div className="flex h-12 w-12 items-center justify-center border-2 border-[#0A2463] bg-[#0B1324] shadow-[2px_2px_0_#C7D7FE]">
+            <HarborGlyph className="h-8 w-8" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-white">Harbor</span>
+          <span className="text-lg font-bold tracking-tight text-[#0A2463]">Harbor</span>
         </div>
-        <span className="font-mono-tech rounded border border-[#1D314D] bg-[#0C1422] px-2 py-0.5 text-[10px] tracking-widest text-[#7DD3FC]">
+        <span className="font-pixel border border-[#96B4F9] bg-[#E8F0FF] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#0A2463]">
           REDIS QUEUE
         </span>
       </div>
@@ -165,14 +165,14 @@ export function ProjectLogoShowcase({ projectId }: { projectId: ProjectId }) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 select-none">
         <div className="flex items-center gap-2.5">
-          <div className="h-11 w-11 overflow-hidden rounded-xl border border-[#3B301C] bg-[#090A0C] transition-colors duration-200 group-hover:border-[#D49B35]/60">
+          <div className="h-11 w-11 overflow-hidden border-2 border-[#0A2463] bg-[#090A0C] shadow-[2px_2px_0_#C7D7FE]">
             <BitFightGlyph />
           </div>
-          <span className="font-mono-tech text-lg font-bold tracking-wider text-white">
+          <span className="font-pixel text-xl font-bold tracking-wider text-[#0A2463]">
             BITFIGHT
           </span>
         </div>
-        <span className="font-mono-tech rounded border border-[#332A1A] bg-[#12100C] px-2 py-0.5 text-[10px] tracking-widest text-[#D49B35]">
+        <span className="font-pixel border border-[#D49B35]/70 bg-[#FDF5E4] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#6B4300]">
           1V1 ARENA
         </span>
       </div>
@@ -182,14 +182,14 @@ export function ProjectLogoShowcase({ projectId }: { projectId: ProjectId }) {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2.5 select-none">
       <div className="flex items-center gap-2.5">
-        <div className="h-12 w-12 overflow-hidden rounded-xl border border-[#315B9C]/80 bg-[#080C17] transition-colors duration-200 group-hover:border-[#55A5FF]/75">
+        <div className="h-12 w-12 overflow-hidden border-2 border-[#0A2463] bg-[#080C17] shadow-[2px_2px_0_#C7D7FE]">
           <DropLinkGlyph />
         </div>
-        <span className="text-xl font-bold tracking-tight text-white">
-          droplink<span className="text-[#55A5FF]">.</span>
+        <span className="text-xl font-bold tracking-tight text-[#0A2463]">
+          droplink<span className="text-[#1649C4]">.</span>
         </span>
       </div>
-      <span className="font-mono-tech rounded border border-[#1E335A] bg-[#0B1222] px-2 py-0.5 text-[10px] tracking-wider text-[#7CB7FF]">
+      <span className="font-pixel border border-[#96B4F9] bg-[#E8F0FF] px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#1649C4]">
         P2P WEBRTC
       </span>
     </div>

@@ -56,7 +56,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#061538]/55 px-4 py-6 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
@@ -64,19 +64,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-scroll modal-materialize relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#2C2C2C] bg-[#101010] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_80px_rgba(0,0,0,0.8)]">
+      <div className="modal-scroll modal-materialize relative max-h-[90vh] w-full max-w-2xl overflow-y-auto border-2 border-[#0A2463] bg-white shadow-[3px_3px_0_#96B4F9,0_18px_48px_rgba(6,20,54,0.18)]">
         {/* Frosted Header */}
-        <div className="modal-header-frosted sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/[0.08] px-5 py-4 sm:px-6">
+        <div className="modal-header-frosted sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-[#C7D6FA] px-5 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <ProjectLogo projectId={project.id} size="lg" />
             <div className="min-w-0">
               <h2
                 id="project-modal-title"
-                className="font-serif-editorial italic text-2xl font-normal leading-none tracking-[-0.015em] text-white"
+                className="font-pixel text-2xl font-bold leading-none tracking-[-0.015em] text-[#0A2463]"
               >
                 {project.name}
               </h2>
-              <p className="mt-1 text-sm text-[#A3A3A3]">{project.role}</p>
+              <p className="mt-1 text-sm text-[#3D589C]">{project.role}</p>
             </div>
           </div>
           <button
@@ -84,7 +84,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close project architecture view"
-            className="btn-tactile rounded-lg border border-[#242424] bg-[#151515] p-1.5 text-[#A3A3A3] hover:border-white/50 hover:text-white"
+            className="btn-pixel border border-[#96B4F9] bg-[#F4F7FF] p-1.5 text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#0A2463] hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -92,22 +92,22 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
         <div className="space-y-6 px-5 py-5 sm:px-6">
           {/* Interactive Blueprint */}
-          <div className="blueprint-grid overflow-hidden rounded-xl border border-[#242424] p-3">
+          <div className="blueprint-plate overflow-hidden border border-[#B2C7FA] p-3">
             <div className="aspect-[16/8] w-full">
               <ProjectBlueprint projectId={project.id} activeStageId={activeStage?.id} />
             </div>
           </div>
 
-          <p className="text-sm leading-relaxed text-[#D4D4D4]">{project.summary}</p>
+          <p className="text-sm leading-relaxed text-[#1A357A]">{project.summary}</p>
 
           {/* Interactive Flow Stepper */}
           <div>
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-white">
-                <Layers className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+              <span className="font-pixel flex items-center gap-1.5 text-sm font-semibold text-[#0A2463]">
+                <Layers className="h-3.5 w-3.5 text-[#1649C4]" aria-hidden="true" />
                 System Pipeline
               </span>
-              <span className="font-mono-tech text-[11px] text-[#8E8E8E]">
+              <span className="font-mono-tech text-[11px] text-[#3D589C]">
                 ← / → to step
               </span>
             </div>
@@ -121,10 +121,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveStageIdx(idx)}
-                    className={`btn-tactile font-mono-tech rounded-lg border px-2.5 py-1.5 text-xs ${
+                    className={`btn-pixel font-mono-tech border px-2.5 py-1.5 text-xs ${
                       isActive
-                        ? "border-white bg-white/12 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
-                        : "border-[#242424] bg-[#151515] text-[#A3A3A3] hover:border-[#404040] hover:text-white"
+                        ? "border-[#0A2463] bg-[#0A2463] text-white shadow-[2px_2px_0_#9AB7F7]"
+                        : "border-[#B5C9F7] bg-[#F4F7FF] text-[#0A2463] hover:border-[#1649C4] hover:bg-[#E8F0FF]"
                     }`}
                   >
                     {stage.label}
@@ -134,20 +134,20 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {activeStage && (
-              <div className="mt-3 rounded-xl border border-[#242424] bg-[#141414] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#242424] pb-2.5">
-                  <span className="font-mono-tech text-xs font-medium text-white">
+              <div className="mt-3 border border-[#B5C9F7] bg-[#F4F7FF] p-4 shadow-[2px_2px_0_#E3ECFF]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C7D6FA] pb-2.5">
+                  <span className="font-mono-tech text-xs font-semibold text-[#0A2463]">
                     {activeStage.label}
                   </span>
-                  <span className="font-mono-tech text-[11px] text-[#D4D4D4]">
+                  <span className="font-mono-tech text-[11px] text-[#1649C4]">
                     {activeStage.keyOrRoute}
                   </span>
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#B3B3B3] sm:text-sm">
+                <p className="mt-2.5 text-xs leading-relaxed text-[#284387] sm:text-sm">
                   {activeStage.summary}
                 </p>
-                <div className="font-mono-tech mt-3 text-[11px] text-[#8E8E8E]">
-                  Next: <span className="text-[#D4D4D4]">{activeStage.next}</span>
+                <div className="font-mono-tech mt-3 text-[11px] text-[#3D589C]">
+                  Next: <span className="font-medium text-[#0A2463]">{activeStage.next}</span>
                 </div>
               </div>
             )}
@@ -155,10 +155,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Engineering Highlights */}
           <div>
-            <h3 className="text-xs font-semibold text-white">Key Decisions</h3>
-            <ul className="mt-2 space-y-2 border-l border-white/40 pl-3.5">
+            <h3 className="font-pixel text-sm font-semibold text-[#0A2463]">Key Decisions</h3>
+            <ul className="mt-2 space-y-2 border-l-2 border-[#1649C4] pl-3.5">
               {project.highlights.map((item) => (
-                <li key={item} className="text-xs leading-relaxed text-[#A3A3A3] sm:text-sm">
+                <li key={item} className="text-xs leading-relaxed text-[#284387] sm:text-sm">
                   {item}
                 </li>
               ))}
@@ -170,7 +170,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#242424] bg-[#151515] px-2.5 py-1 text-xs text-[#D4D4D4]"
+                className="inline-flex items-center gap-1.5 border border-[#C7D6FA] bg-[#F4F7FF] px-2.5 py-1 text-xs font-medium text-[#0A2463]"
               >
                 <TechIcon name={tech} className="h-3.5 w-3.5" />
                 {tech}
@@ -180,8 +180,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Frosted Footer */}
-        <div className="modal-header-frosted sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-5 py-3.5 sm:px-6">
-          <span className="font-mono-tech text-[11px] text-[#9A9A9A]">
+        <div className="modal-header-frosted sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#C7D6FA] px-5 py-3.5 sm:px-6">
+          <span className="font-mono-tech text-[11px] text-[#3D589C]">
             Esc to close
           </span>
           <div className="flex items-center gap-2.5">
@@ -189,7 +189,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-tactile inline-flex items-center gap-1.5 rounded-lg border border-[#2C2C2C] bg-[#151515] px-3 py-1.5 text-xs font-medium text-white hover:border-[#4A4A4A] hover:bg-[#1C1C1C]"
+              className="btn-pixel inline-flex items-center gap-1.5 border border-[#8EAEEB] bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2463] shadow-[2px_2px_0_#DCE6FE] hover:border-[#0A2463] hover:bg-[#EEF4FF]"
             >
               <GitHubIcon className="h-3.5 w-3.5" />
               Source Code
@@ -199,10 +199,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-tactile inline-flex items-center gap-1.5 rounded-lg border border-white/75 bg-white/10 px-3 py-1.5 text-xs font-medium text-white hover:border-white hover:bg-white/20"
+                className="btn-pixel inline-flex items-center gap-1.5 border border-[#0A2463] bg-[#0A2463] px-3 py-1.5 text-xs font-semibold text-white shadow-[2px_2px_0_#A6BFF9] hover:border-[#1649C4] hover:bg-[#1649C4]"
               >
                 Live Demo
-                <ArrowUpRight className="h-3.5 w-3.5 text-white" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             )}
           </div>

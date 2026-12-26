@@ -69,7 +69,7 @@ export function ScrollMinimap({ scrollProgress }: { scrollProgress: number }) {
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1 bottom-1 left-0 w-[1px] bg-[#1F1F1F]"
+        className="pointer-events-none absolute top-1 bottom-1 left-0 w-[1px] bg-[#D1DFFE]"
       />
       {Array.from({ length: TOTAL_TICKS }, (_, idx) => {
         const dist = Math.abs(idx - activeTickFloat);
@@ -92,26 +92,29 @@ export function ScrollMinimap({ scrollProgress }: { scrollProgress: number }) {
             type="button"
             onClick={() => jumpTo(idx)}
             aria-label={`Jump to ${mappedSection.label}`}
-            className="btn-tactile relative flex h-2.5 items-center gap-2"
+            className="btn-pixel relative flex h-2.5 items-center gap-2"
           >
             <span
-              className="block h-[1px] transition-[width,background-color] duration-150"
+              className="block transition-[width,height,background-color] duration-150"
               style={{
                 width: `${widthPx}px`,
+                height: isCurrent || weight > 0.65 ? "2px" : "1px",
                 backgroundColor:
                   isCurrent || weight > 0.65
-                    ? "#FFFFFF"
+                    ? "#0A2463"
                     : weight > 0.25
-                      ? "#8A8A8A"
+                      ? "#1649C4"
                       : anchor
-                        ? "#424242"
-                        : "#2B2B2B",
+                        ? "#8EAEEB"
+                        : "#C5D6FB",
               }}
             />
             {anchor && (
               <span
-                className={`font-mono-tech pointer-events-none text-[10px] tracking-wide transition-opacity duration-200 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100 ${
-                  activeId === anchor.id ? "text-white" : "text-[#8E8E8E]"
+                className={`font-pixel pointer-events-none border border-[#C7D6FA] bg-white px-1.5 py-0.5 text-[11px] leading-none tracking-wide transition-opacity duration-150 group-hover/nav:opacity-100 group-focus-within/nav:opacity-100 ${
+                  activeId === anchor.id
+                    ? "border-[#0A2463] font-semibold text-[#0A2463]"
+                    : "text-[#3D589C]"
                 } opacity-0`}
               >
                 {anchor.label}

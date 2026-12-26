@@ -359,7 +359,7 @@ export function TechIcon({ name, className = "h-4 w-4" }: TechIconProps) {
   if (entry.svg) {
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center text-[#E5E5E5] ${className}`}
+        className={`inline-flex shrink-0 items-center justify-center text-current ${className}`}
         aria-hidden="true"
       >
         {entry.svg}
@@ -370,7 +370,7 @@ export function TechIcon({ name, className = "h-4 w-4" }: TechIconProps) {
   return (
     <span
       translate="no"
-      className="font-mono-tech inline-flex h-3.5 min-w-3.5 shrink-0 items-center justify-center px-0.5 text-[10px] font-semibold leading-none tracking-tight text-[#E5E5E5]"
+      className="font-mono-tech inline-flex h-3.5 min-w-3.5 shrink-0 items-center justify-center px-0.5 text-[10px] font-semibold leading-none tracking-tight text-current"
       aria-hidden="true"
     >
       {entry.label}
